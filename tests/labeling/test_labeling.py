@@ -204,3 +204,35 @@ def test_kappa_known_values():
     assert labeling.cohen_kappa(["A", "B"], ["A", "B"]) == 1.0
     assert labeling.cohen_kappa(["A", "A", "B", "B"], ["A", "B", "A", "B"]) == 0.0
     assert labeling.cohen_kappa(["A", "A"], ["A", "A"]) is None
+
+
+def test_one_repository_cannot_sit_in_two_groups_or_splits(tmp_path):
+    dev = entity(1, "Owner", group="example/app", split="development")
+    final = {
+        **entity(2, "Pet", group="example-copy/app", split="final"),
+        "repository": REPO.upper(),
+    }
+    groups = {"example/app": "development", "example-copy/app": "final"}
+    with pytest.raises(Refused, match="several groups"):
+        labeling.sheets(*write_manifest(tmp_path, [dev, final], groups=groups), "x", tmp_path)
+
+
+def test_same_entity_under_two_ids_is_refused(tmp_path):
+    first = entity(1, "Owner")
+    again = {**entity(2, "Owner"), "commit": "b" * 40}
+    with pytest.raises(Refused, match="several ids"):
+        labeling.sheets(*write_manifest(tmp_path, [first, again]), "x", tmp_path)
+
+
+def test_conflicting_attestations_for_one_record_are_all_rejected(tmp_path):
+    records_path, selection_path = write_manifest(tmp_path, [entity(1, "Owner")])
+    sheet = labeling.sheets(records_path, selection_path, "x", tmp_path)
+    fill(sheet, {entity(1, "Owner")["id"]: "SENSITIVE"}, attest="NO")
+    rows = list(csv.DictReader(sheet.open(newline="")))
+    with sheet.open("w", newline="") as handle:
+        writer = csv.DictWriter(handle, rows[0].keys())
+        writer.writeheader()
+        writer.writerows([rows[0], {**rows[0], "saw_tool_output": "YES"}])
+    labels, quarantined, errors = labeling.collect([sheet], "2026-11-28", "1.0")
+    assert labels == [] and quarantined == []
+    assert any("more than once" in e for e in errors)

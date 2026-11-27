@@ -109,6 +109,20 @@ def check_manifest(records_path, selection_path):
     ids = Counter(r["id"] for r in records)
     errors += [f"Duplicate record id: {i}" for i, n in ids.items() if n > 1]
     groups = selection["repository_groups"]
+    repo_groups, identities = defaultdict(set), defaultdict(list)
+    for r in records:
+        repo_groups[canonical_repository(r.get("repository", ""))].add(r.get("repository_group"))
+        identities[identity(r)].append(r.get("id"))
+    errors += [
+        f"Repository {repo} appears under several groups {sorted(map(str, g))}"
+        for repo, g in sorted(repo_groups.items())
+        if len(g) > 1
+    ]
+    errors += [
+        f"Same {kind['name']} item under several ids: {sorted(ids)}"
+        for ids in identities.values()
+        if len(ids) > 1
+    ]
     for r in records:
         errors += [f"{r['id']}: {p}" for p in problems(kind["record_schema"], r)]
         group = r.get("repository_group")
@@ -127,6 +141,20 @@ def check_manifest(records_path, selection_path):
     if errors:
         raise Refused("\n".join(errors))
     return kind, records
+
+
+def canonical_repository(url):
+    return url.strip().lower().removesuffix("/").removesuffix(".git")
+
+
+def identity(record):
+    """What makes two records the same item, whatever their ids or groups."""
+    repo = canonical_repository(record.get("repository", ""))
+    if str(record.get("id")).startswith("sr-"):
+        # The same class at another commit is still the same entity.
+        return ("sr", repo, record.get("source_path"), record.get("class_name"))
+    patch = (record.get("mutation") or {}).get("patch_sha256")
+    return ("pp", repo, record.get("base_commit"), record.get("head_commit"), patch)
 
 
 def sheets(records_path, selection_path, labeller, out):
@@ -148,47 +176,59 @@ def sheets(records_path, selection_path, labeller, out):
 def collect(sheet_paths, labelled_at, guide_version):
     """Return (labels, quarantined, errors). Exposed or unattested rows never become labels."""
     labels, quarantined, errors = [], [], []
+    rows = []
     for sheet in sheet_paths:
         with open(sheet, newline="", encoding="utf-8") as handle:
-            for line, row in enumerate(csv.DictReader(handle), start=2):
-                where = f"{sheet}:{line}"
-                try:
-                    kind = kind_of(row.get("record_id"))
-                except Refused as error:
-                    errors.append(f"{where}: {error}")
-                    continue
-                attested = (row.get("saw_tool_output") or "").strip().upper()
-                if attested == "YES":
-                    quarantined.append(
-                        {
-                            "record_id": row["record_id"],
-                            "labeller": row.get("labeller", ""),
-                            "where": where,
-                        }
-                    )
-                    continue
-                if attested != "NO":
-                    errors.append(f"{where}: saw_tool_output must be YES or NO, got {attested!r}")
-                    continue
-                label = {
+            rows += [
+                (f"{sheet}:{line}", row) for line, row in enumerate(csv.DictReader(handle), start=2)
+            ]
+    # Checked on every submitted row, before exposed rows are set aside, so a
+    # conflicting YES/NO pair cannot leave one copy eligible.
+    submitted = Counter(
+        ((row.get("record_id") or "").strip(), (row.get("labeller") or "").strip())
+        for _, row in rows
+    )
+    repeated = {pair for pair, n in submitted.items() if n > 1}
+    errors += [f"Submitted more than once: {record} by {who}" for record, who in sorted(repeated)]
+    for where, row in rows:
+        if ((row.get("record_id") or "").strip(), (row.get("labeller") or "").strip()) in repeated:
+            continue
+        try:
+            kind = kind_of(row.get("record_id"))
+        except Refused as error:
+            errors.append(f"{where}: {error}")
+            continue
+        attested = (row.get("saw_tool_output") or "").strip().upper()
+        if attested == "YES":
+            quarantined.append(
+                {
                     "record_id": row["record_id"],
-                    "labeller": (row.get("labeller") or "").strip(),
-                    "label": (row.get("label") or "").strip().upper(),
-                    "labelled_at": labelled_at,
-                    "saw_tool_output": False,
-                    "guide_version": guide_version,
+                    "labeller": row.get("labeller", ""),
+                    "where": where,
                 }
-                if (row.get("notes") or "").strip():
-                    label["notes"] = row["notes"].strip()
-                for key in kind["extra"]:
-                    if (row.get(key) or "").strip():
-                        label[key] = row[key].strip().upper()
-                found = problems(kind["label_schema"], label)
-                if found:
-                    errors.append(f"{where}: {'; '.join(found)}")
-                else:
-                    labels.append(label)
-    errors += duplicate_errors(labels)
+            )
+            continue
+        if attested != "NO":
+            errors.append(f"{where}: saw_tool_output must be YES or NO, got {attested!r}")
+            continue
+        label = {
+            "record_id": row["record_id"],
+            "labeller": (row.get("labeller") or "").strip(),
+            "label": (row.get("label") or "").strip().upper(),
+            "labelled_at": labelled_at,
+            "saw_tool_output": False,
+            "guide_version": guide_version,
+        }
+        if (row.get("notes") or "").strip():
+            label["notes"] = row["notes"].strip()
+        for key in kind["extra"]:
+            if (row.get(key) or "").strip():
+                label[key] = row[key].strip().upper()
+        found = problems(kind["label_schema"], label)
+        if found:
+            errors.append(f"{where}: {'; '.join(found)}")
+        else:
+            labels.append(label)
     return labels, quarantined, errors
 
 
