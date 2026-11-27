@@ -1,0 +1,355 @@
+{
+  "schema_version": "0.1-draft",
+  "created_at": "2026-11-27",
+  "stage": "eligibility, before any sample generation or RiskGraph scan",
+  "inspection": "Source and history read with git show/log on the pinned commit; no checkout, build, script or application run.",
+  "analyzer_simple_form": "single literal hasRole/hasAuthority([A-Za-z0-9_:-]+), per AnnotationAuthorizationExtractor.isSimple (services/java-analyzer/.../AnnotationAuthorizationExtractor.java:46-52)",
+  "analyzer_filter_chain_scope": "Partial: exact-path requestMatchers and anyRequest inside a method returning SecurityFilterChain (AuthorizationResolver.java:13-17, 52-58); other filter-chain semantics are outside scope. Tool behaviour on these repositories is measured in the development evaluation, not predicted here.",
+  "facts_file": "facts.json",
+  "facts_generator": "tools/labeling/eligibility_facts.py",
+  "repositories": [
+    {
+      "clone": "spring-petclinic_spring-petclinic-rest",
+      "repository": "https://github.com/spring-petclinic/spring-petclinic-rest.git",
+      "commit": "3c1dadd3bcc6a1f2280382244d3681e6a23802a1",
+      "commit_date": "2026-11-25",
+      "licence": {
+        "spdx": "Apache-2.0",
+        "path": "LICENSE.txt",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      },
+      "family": "spring-petclinic",
+      "family_note": "Grouped conservatively with spring-projects/spring-petclinic, already used in datasets/external-spring.",
+      "spring_boot": {
+        "version": "4.1.2",
+        "ref": "pom.xml (spring-boot-starter-parent)"
+      },
+      "method_security": {
+        "active": "ONLY_WHEN_PROPERTY_TRUE",
+        "refs": [
+          "src/main/java/org/springframework/samples/petclinic/security/BasicAuthenticationConfig.java:19-20",
+          "src/main/resources/application.properties:49"
+        ],
+        "note": "@EnableMethodSecurity sits on a config enabled only when petclinic.security.enable=true; the shipped default is false, so annotations are not enforced by default."
+      },
+      "request_level": {
+        "style": "SecurityFilterChain bean",
+        "default_rule": "anyRequest().authenticated() when security enabled; anyRequest().permitAll() when disabled",
+        "refs": [
+          "src/main/java/org/springframework/samples/petclinic/security/BasicAuthenticationConfig.java:38-39",
+          "src/main/java/org/springframework/samples/petclinic/security/DisableSecurityConfig.java:16,24-25"
+        ]
+      },
+      "analyzer_simple_annotations": 0,
+      "intended_use": [
+        "classifier_records",
+        "benign_changes",
+        "analysis_limit_cases"
+      ],
+      "positive_candidates": "NONE_FROM_ANNOTATION_REMOVAL",
+      "rationale": "All 36 annotations use bean references (hasRole(@roles.X)), not the analyzer's simple form. In the default configuration annotations are not enforced; with security enabled every request already requires authentication, so removing an annotation cannot by itself create anonymous access.",
+      "annotation_forms": {
+        "@PreAuthorize bean reference (@bean...)": 36
+      },
+      "entity_declarations": 8,
+      "history": {
+        "commits_touching_main_java": 277,
+        "commits_whose_diff_matches_security_rule": 20,
+        "non_merge_commits": 803
+      },
+      "split": "UNASSIGNED"
+    },
+    {
+      "clone": "jhipster_jhipster-sample-app",
+      "repository": "https://github.com/jhipster/jhipster-sample-app.git",
+      "commit": "6b000b5d23a36c45e01472471b84a44fa2464044",
+      "commit_date": "2026-09-17",
+      "licence": {
+        "spdx": "Apache-2.0",
+        "path": "LICENSE.txt",
+        "sha256": "be304eadb6744cc7d260966f80f195fce43388caf9b4fe3866476a9ada89d415"
+      },
+      "family": "jhipster-generated",
+      "family_note": "Any other JHipster-generated project joins this group.",
+      "spring_boot": {
+        "version": "4.1.1",
+        "ref": "pom.xml:14-15"
+      },
+      "method_security": {
+        "active": "YES",
+        "refs": [
+          "src/main/java/io/github/jhipster/sample/config/SecurityConfiguration.java:27"
+        ],
+        "note": "@EnableMethodSecurity(securedEnabled = true); prePost enabled by default."
+      },
+      "request_level": {
+        "style": "SecurityFilterChain bean",
+        "default_rule": "/api/admin/** needs ADMIN; /api/** authenticated; listed public paths permitAll",
+        "refs": [
+          "src/main/java/io/github/jhipster/sample/config/SecurityConfiguration.java:45",
+          "src/main/java/io/github/jhipster/sample/config/SecurityConfiguration.java:60-77"
+        ]
+      },
+      "analyzer_simple_annotations": 0,
+      "intended_use": [
+        "classifier_records",
+        "benign_changes",
+        "analysis_limit_cases",
+        "positive_candidate_via_request_rule"
+      ],
+      "positive_candidates": "REQUEST_LEVEL_ONLY",
+      "rationale": "Annotations concatenate constants (5) or use hasAnyAuthority (4); none is the analyzer's simple form. /api/** stays authenticated, so annotation removal alone gives authenticated access, not anonymous. Anonymous exposure needs a request-rule change (an exact path added to a permitAll matcher), which falls in the analyzer's partial exact-path filter-chain subset (AuthorizationResolver.java:13-17); whether it is resolved is measured, not assumed.",
+      "annotation_forms": {
+        "@PreAuthorize constant or concatenation": 5,
+        "@PreAuthorize literal any-of roles/authorities": 4
+      },
+      "entity_declarations": 5,
+      "history": {
+        "commits_touching_main_java": 268,
+        "commits_whose_diff_matches_security_rule": 49,
+        "non_merge_commits": 449
+      },
+      "split": "UNASSIGNED"
+    },
+    {
+      "clone": "hb0730_boot-admin",
+      "repository": "https://github.com/hb0730/boot-admin.git",
+      "commit": "c429b634b05ea971d8022bc4da17e86ebaf4e6d0",
+      "commit_date": "2024-05-30",
+      "licence": {
+        "spdx": "MIT",
+        "path": "LICENSE",
+        "sha256": "3735a2af9233aa5715bc768ad807429523043b3e653c81b520c7108b7183b17c"
+      },
+      "family": "hb0730-boot-admin",
+      "spring_boot": {
+        "version": "3.2.5",
+        "ref": "pom.xml:31"
+      },
+      "method_security": {
+        "active": "YES",
+        "refs": [
+          "commons/common-security/src/main/java/com/hb0730/security/config/WebSecurityConfiguration.java:45"
+        ],
+        "note": "@EnableMethodSecurity."
+      },
+      "request_level": {
+        "style": "SecurityFilterChain bean plus custom @AnonymousAccess URL collection",
+        "default_rule": "anyRequest().authenticated(); URLs of @AnonymousAccess methods are permitAll",
+        "refs": [
+          "commons/common-security/src/main/java/com/hb0730/security/config/WebSecurityConfiguration.java:65,107-150,215",
+          "commons/common-security/src/main/java/com/hb0730/security/annotation/AnonymousAccess.java:18"
+        ]
+      },
+      "analyzer_simple_annotations": 25,
+      "intended_use": [
+        "classifier_records",
+        "benign_changes",
+        "analysis_limit_cases"
+      ],
+      "positive_candidates": "CUSTOM_ANONYMOUS_ANNOTATION_ONLY",
+      "rationale": "25 simple and 51 hasAnyAuthority annotations. Global authentication means annotation removal yields authenticated access. Anonymous access is granted through the custom @AnonymousAccess annotation, which RiskGraph does not model: such mutations are analysis-limit cases. Only 42 commits, so few mined changes.",
+      "annotation_forms": {
+        "@PreAuthorize literal any-of roles/authorities": 51,
+        "@PreAuthorize literal single role/authority": 25
+      },
+      "entity_declarations": 26,
+      "history": {
+        "commits_touching_main_java": 37,
+        "commits_whose_diff_matches_security_rule": 7,
+        "non_merge_commits": 42
+      },
+      "split": "UNASSIGNED"
+    },
+    {
+      "clone": "murraco_spring-boot-jwt",
+      "repository": "https://github.com/murraco/spring-boot-jwt.git",
+      "commit": "72b5b8a24db42cdc514c9f6870f046d7039aada9",
+      "commit_date": "2026-10-06",
+      "licence": {
+        "spdx": "MIT",
+        "path": "LICENSE",
+        "sha256": "741e097b9deeaed898cbc81b01616d1578ccb2d78d80c95aa8c164c43dd91571"
+      },
+      "family": "murraco-spring-boot-jwt",
+      "spring_boot": {
+        "version": "3.5.13",
+        "ref": "pom.xml"
+      },
+      "method_security": {
+        "active": "YES",
+        "refs": [
+          "src/main/java/murraco/security/WebSecurityConfig.java:21"
+        ],
+        "note": "@EnableMethodSecurity(prePostEnabled = true)."
+      },
+      "request_level": {
+        "style": "SecurityFilterChain bean",
+        "default_rule": "listed /users/* auth paths, /h2-console/**, API docs permitAll; anyRequest().authenticated()",
+        "refs": [
+          "src/main/java/murraco/security/WebSecurityConfig.java:27-35"
+        ]
+      },
+      "analyzer_simple_annotations": 2,
+      "intended_use": [
+        "benign_changes",
+        "analysis_limit_cases",
+        "positive_candidate_via_request_rule"
+      ],
+      "positive_candidates": "REQUEST_LEVEL_ONLY",
+      "rationale": "2 simple hasRole literals and 1 combined expression. Removing an annotation still leaves authentication required. An exact path added to the existing permitAll requestMatchers would create anonymous access. Only 2 entities and 18 relevant commits: small.",
+      "annotation_forms": {
+        "@PreAuthorize combined expression": 1,
+        "@PreAuthorize literal single role/authority": 2
+      },
+      "entity_declarations": 2,
+      "history": {
+        "commits_touching_main_java": 18,
+        "commits_whose_diff_matches_security_rule": 5,
+        "non_merge_commits": 61
+      },
+      "split": "UNASSIGNED"
+    },
+    {
+      "clone": "abhi9720_BankingPortal-API",
+      "repository": "https://github.com/abhi9720/BankingPortal-API.git",
+      "commit": "f9a0c4a47fc3ce97cb849fbde5cd8ee3b67b1fae",
+      "commit_date": "2026-04-03",
+      "licence": {
+        "spdx": "MIT",
+        "path": "LICENSE",
+        "sha256": "fabd5b059edf6d3fbf8f252863b4ed8e748bd691ff699f09e4c6ef4b15484f34"
+      },
+      "family": "abhi9720-bankingportal",
+      "spring_boot": {
+        "version": "3.3.1",
+        "ref": "pom.xml"
+      },
+      "method_security": {
+        "active": "YES_BUT_UNUSED",
+        "refs": [
+          "src/main/java/com/webapp/bankingportal/config/WebSecurityConfig.java:29"
+        ],
+        "note": "@EnableMethodSecurity with no method annotations in src/main."
+      },
+      "request_level": {
+        "style": "SecurityFilterChain bean",
+        "default_rule": "PUBLIC_URLS constant permitAll; anyRequest().authenticated()",
+        "refs": [
+          "src/main/java/com/webapp/bankingportal/config/WebSecurityConfig.java:33,69-74"
+        ]
+      },
+      "analyzer_simple_annotations": 0,
+      "intended_use": [
+        "classifier_records",
+        "benign_changes"
+      ],
+      "positive_candidates": "NONE",
+      "rationale": "No method annotations to mutate; public paths come from a constant array. Entities are labelled individually from metadata, not assumed sensitive because the domain is banking.",
+      "annotation_forms": {},
+      "entity_declarations": 6,
+      "history": {
+        "commits_touching_main_java": 39,
+        "commits_whose_diff_matches_security_rule": 8,
+        "non_merge_commits": 68
+      },
+      "split": "UNASSIGNED"
+    },
+    {
+      "clone": "sqshq_piggymetrics",
+      "repository": "https://github.com/sqshq/piggymetrics.git",
+      "commit": "6bb2cf9ddbca980b664d3edbb6ff775d75369278",
+      "commit_date": "2021-11-15",
+      "licence": {
+        "spdx": "MIT",
+        "path": "LICENCE",
+        "sha256": "3872a7cf2989d7ce9bb30c870bb7763db00db7d3848ce9b35f51872d2bfffc97"
+      },
+      "family": "sqshq-piggymetrics",
+      "spring_boot": {
+        "version": "2.0.3.RELEASE",
+        "ref": "pom.xml"
+      },
+      "method_security": {
+        "active": "YES",
+        "refs": [
+          "account-service/src/main/java/com/piggymetrics/account/AccountApplication.java:16"
+        ],
+        "note": "@EnableGlobalMethodSecurity(prePostEnabled = true) in four services."
+      },
+      "request_level": {
+        "style": "Legacy ResourceServerConfigurerAdapter / authorizeRequests (no SecurityFilterChain bean)",
+        "default_rule": "anyRequest().authenticated() per service",
+        "refs": [
+          "account-service/src/main/java/com/piggymetrics/account/config/ResourceServerConfig.java:24,56-58"
+        ]
+      },
+      "analyzer_simple_annotations": 0,
+      "intended_use": [
+        "classifier_records",
+        "benign_changes",
+        "analysis_limit_cases"
+      ],
+      "positive_candidates": "NONE",
+      "rationale": "All 4 annotations combine OAuth2 scopes with method-argument expressions, outside the analyzer's model. Last commit 2021-11-15; Spring Boot 2.0.3.",
+      "annotation_forms": {
+        "@PreAuthorize SpEL with method arguments or oauth2 (#...)": 4
+      },
+      "entity_declarations": 5,
+      "history": {
+        "commits_touching_main_java": 89,
+        "commits_whose_diff_matches_security_rule": 17,
+        "non_merge_commits": 258
+      },
+      "split": "UNASSIGNED"
+    },
+    {
+      "clone": "elunez_eladmin",
+      "repository": "https://github.com/elunez/eladmin.git",
+      "commit": "646c58c30f2e9aecf998b054f05f4d9ba0008995",
+      "commit_date": "2026-11-02",
+      "licence": {
+        "spdx": "Apache-2.0",
+        "path": "LICENSE",
+        "sha256": "c8254f5dc85a1d55a03f19538b1546f567f8fc13b5085655e155d6c6e78ca8c0"
+      },
+      "family": "elunez-eladmin",
+      "spring_boot": {
+        "version": "2.7.18",
+        "ref": "pom.xml:23-24"
+      },
+      "method_security": {
+        "active": "YES",
+        "refs": [
+          "eladmin-system/src/main/java/me/zhengjie/modules/security/config/SpringSecurityConfig.java:42"
+        ],
+        "note": "@EnableGlobalMethodSecurity(prePostEnabled = true, securedEnabled = true)."
+      },
+      "request_level": {
+        "style": "SecurityFilterChain bean with custom @AnonymousAccess URL collection",
+        "default_rule": "anyRequest().authenticated(); @AnonymousAccess URLs permitAll",
+        "refs": [
+          "eladmin-system/src/main/java/me/zhengjie/modules/security/config/SpringSecurityConfig.java:66-123"
+        ]
+      },
+      "analyzer_simple_annotations": 0,
+      "intended_use": [
+        "classifier_records",
+        "benign_changes",
+        "analysis_limit_cases"
+      ],
+      "positive_candidates": "NONE",
+      "rationale": "All 99 annotations call the custom @el.check(...) bean, and anonymous access uses the custom @AnonymousAccess annotation (17 uses); neither is modelled by RiskGraph.",
+      "annotation_forms": {
+        "@PreAuthorize bean reference (@bean...)": 99
+      },
+      "entity_declarations": 21,
+      "history": {
+        "commits_touching_main_java": 422,
+        "commits_whose_diff_matches_security_rule": 50,
+        "non_merge_commits": 569
+      },
+      "split": "UNASSIGNED"
+    }
+  ]
+}

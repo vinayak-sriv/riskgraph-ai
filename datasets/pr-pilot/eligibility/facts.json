@@ -1,0 +1,728 @@
+{
+  "abhi9720_BankingPortal-API": {
+    "annotation_form_examples": {},
+    "annotation_forms": {},
+    "commit": "f9a0c4a47fc3ce97cb849fbde5cd8ee3b67b1fae",
+    "commit_date": "2026-04-03",
+    "counts": {
+      "build_files": 1,
+      "main_java_files": 80
+    },
+    "entity_declarations": 6,
+    "entity_refs": [
+      "src/main/java/com/webapp/bankingportal/entity/Account.java:19",
+      "src/main/java/com/webapp/bankingportal/entity/OtpInfo.java:14",
+      "src/main/java/com/webapp/bankingportal/entity/PasswordResetToken.java:20",
+      "src/main/java/com/webapp/bankingportal/entity/Token.java:18",
+      "src/main/java/com/webapp/bankingportal/entity/Transaction.java:16",
+      "src/main/java/com/webapp/bankingportal/entity/User.java:21"
+    ],
+    "history": {
+      "commits_touching_main_java": 39,
+      "commits_whose_diff_matches_security_rule": 8,
+      "non_merge_commits": 68,
+      "security_rule": "@PreAuthorize|@PostAuthorize|@Secured|@RolesAllowed|permitAll|authorizeHttpRequests|authorizeRequests|SecurityFilterChain|HttpSecurity"
+    },
+    "licence_files": [
+      {
+        "first_line": "MIT License",
+        "path": "LICENSE",
+        "sha256": "fabd5b059edf6d3fbf8f252863b4ed8e748bd691ff699f09e4c6ef4b15484f34"
+      }
+    ],
+    "method_security_enablement": [
+      {
+        "ref": "src/main/java/com/webapp/bankingportal/config/WebSecurityConfig.java:29",
+        "text": "@EnableMethodSecurity"
+      }
+    ],
+    "repository": "https://github.com/abhi9720/BankingPortal-API.git",
+    "request_level_rules": [
+      {
+        "ref": "src/main/java/com/webapp/bankingportal/config/WebSecurityConfig.java:71",
+        "text": ".authorizeHttpRequests(requests -> requests"
+      },
+      {
+        "ref": "src/main/java/com/webapp/bankingportal/config/WebSecurityConfig.java:72",
+        "text": ".requestMatchers(PUBLIC_URLS).permitAll()"
+      },
+      {
+        "ref": "src/main/java/com/webapp/bankingportal/config/WebSecurityConfig.java:73",
+        "text": ".requestMatchers(HttpMethod.OPTIONS, \"/**\").permitAll()"
+      },
+      {
+        "ref": "src/main/java/com/webapp/bankingportal/config/WebSecurityConfig.java:74",
+        "text": ".anyRequest().authenticated())"
+      }
+    ],
+    "request_level_rules_total": 4,
+    "security_properties": [],
+    "spring_boot_versions_declared": [
+      "3.3.1"
+    ]
+  },
+  "elunez_eladmin": {
+    "annotation_form_examples": {
+      "@PreAuthorize bean reference (@bean...)": {
+        "ref": "eladmin-logging/src/main/java/me/zhengjie/rest/SysLogController.java:50",
+        "text": "@PreAuthorize(\"@el.check()\")"
+      }
+    },
+    "annotation_forms": {
+      "@PreAuthorize bean reference (@bean...)": 99
+    },
+    "commit": "646c58c30f2e9aecf998b054f05f4d9ba0008995",
+    "commit_date": "2026-11-02",
+    "counts": {
+      "build_files": 6,
+      "main_java_files": 269
+    },
+    "entity_declarations": 21,
+    "entity_refs": [
+      "eladmin-generator/src/main/java/me/zhengjie/domain/ColumnInfo.java:33",
+      "eladmin-generator/src/main/java/me/zhengjie/domain/GenConfig.java:33",
+      "eladmin-logging/src/main/java/me/zhengjie/domain/SysLog.java:32",
+      "eladmin-system/src/main/java/me/zhengjie/modules/maint/domain/App.java:31",
+      "eladmin-system/src/main/java/me/zhengjie/modules/maint/domain/Database.java:31",
+      "eladmin-system/src/main/java/me/zhengjie/modules/maint/domain/Deploy.java:32",
+      "eladmin-system/src/main/java/me/zhengjie/modules/maint/domain/DeployHistory.java:32",
+      "eladmin-system/src/main/java/me/zhengjie/modules/maint/domain/ServerDeploy.java:32",
+      "eladmin-system/src/main/java/me/zhengjie/modules/quartz/domain/QuartzJob.java:33",
+      "eladmin-system/src/main/java/me/zhengjie/modules/quartz/domain/QuartzLog.java:29",
+      "eladmin-system/src/main/java/me/zhengjie/modules/system/domain/Dept.java:34",
+      "eladmin-system/src/main/java/me/zhengjie/modules/system/domain/Dict.java:32",
+      "eladmin-system/src/main/java/me/zhengjie/modules/system/domain/DictDetail.java:30",
+      "eladmin-system/src/main/java/me/zhengjie/modules/system/domain/Job.java:32",
+      "eladmin-system/src/main/java/me/zhengjie/modules/system/domain/Menu.java:33",
+      "eladmin-system/src/main/java/me/zhengjie/modules/system/domain/Role.java:39",
+      "eladmin-system/src/main/java/me/zhengjie/modules/system/domain/User.java:36",
+      "eladmin-tools/src/main/java/me/zhengjie/domain/AlipayConfig.java:30",
+      "eladmin-tools/src/main/java/me/zhengjie/domain/EmailConfig.java:29",
+      "eladmin-tools/src/main/java/me/zhengjie/domain/LocalStorage.java:32",
+      "eladmin-tools/src/main/java/me/zhengjie/domain/S3Storage.java:34"
+    ],
+    "history": {
+      "commits_touching_main_java": 422,
+      "commits_whose_diff_matches_security_rule": 50,
+      "non_merge_commits": 569,
+      "security_rule": "@PreAuthorize|@PostAuthorize|@Secured|@RolesAllowed|permitAll|authorizeHttpRequests|authorizeRequests|SecurityFilterChain|HttpSecurity"
+    },
+    "licence_files": [
+      {
+        "first_line": "Apache License",
+        "path": "LICENSE",
+        "sha256": "c8254f5dc85a1d55a03f19538b1546f567f8fc13b5085655e155d6c6e78ca8c0"
+      }
+    ],
+    "method_security_enablement": [
+      {
+        "ref": "eladmin-system/src/main/java/me/zhengjie/modules/security/config/SpringSecurityConfig.java:42",
+        "text": "@EnableGlobalMethodSecurity(prePostEnabled = true, securedEnabled = true)"
+      }
+    ],
+    "repository": "https://github.com/elunez/eladmin.git",
+    "request_level_rules": [
+      {
+        "ref": "eladmin-system/src/main/java/me/zhengjie/modules/security/config/SpringSecurityConfig.java:87",
+        "text": ".authorizeRequests()"
+      },
+      {
+        "ref": "eladmin-system/src/main/java/me/zhengjie/modules/security/config/SpringSecurityConfig.java:96",
+        "text": ").permitAll()"
+      },
+      {
+        "ref": "eladmin-system/src/main/java/me/zhengjie/modules/security/config/SpringSecurityConfig.java:98",
+        "text": ".antMatchers(\"/swagger-ui.html\").permitAll()"
+      },
+      {
+        "ref": "eladmin-system/src/main/java/me/zhengjie/modules/security/config/SpringSecurityConfig.java:99",
+        "text": ".antMatchers(\"/swagger-resources/**\").permitAll()"
+      },
+      {
+        "ref": "eladmin-system/src/main/java/me/zhengjie/modules/security/config/SpringSecurityConfig.java:100",
+        "text": ".antMatchers(\"/webjars/**\").permitAll()"
+      },
+      {
+        "ref": "eladmin-system/src/main/java/me/zhengjie/modules/security/config/SpringSecurityConfig.java:101",
+        "text": ".antMatchers(\"/*/api-docs\").permitAll()"
+      },
+      {
+        "ref": "eladmin-system/src/main/java/me/zhengjie/modules/security/config/SpringSecurityConfig.java:103",
+        "text": ".antMatchers(\"/avatar/**\").permitAll()"
+      },
+      {
+        "ref": "eladmin-system/src/main/java/me/zhengjie/modules/security/config/SpringSecurityConfig.java:104",
+        "text": ".antMatchers(\"/file/**\").permitAll()"
+      },
+      {
+        "ref": "eladmin-system/src/main/java/me/zhengjie/modules/security/config/SpringSecurityConfig.java:106",
+        "text": ".antMatchers(\"/druid/**\").permitAll()"
+      },
+      {
+        "ref": "eladmin-system/src/main/java/me/zhengjie/modules/security/config/SpringSecurityConfig.java:108",
+        "text": ".antMatchers(HttpMethod.OPTIONS, \"/**\").permitAll()"
+      },
+      {
+        "ref": "eladmin-system/src/main/java/me/zhengjie/modules/security/config/SpringSecurityConfig.java:111",
+        "text": ".antMatchers(HttpMethod.GET, anonymousUrls.get(RequestMethodEnum.GET.getType()).toArray(new String[0])).permitAll()"
+      },
+      {
+        "ref": "eladmin-system/src/main/java/me/zhengjie/modules/security/config/SpringSecurityConfig.java:113",
+        "text": ".antMatchers(HttpMethod.POST, anonymousUrls.get(RequestMethodEnum.POST.getType()).toArray(new String[0])).permitAll()"
+      },
+      {
+        "ref": "eladmin-system/src/main/java/me/zhengjie/modules/security/config/SpringSecurityConfig.java:115",
+        "text": ".antMatchers(HttpMethod.PUT, anonymousUrls.get(RequestMethodEnum.PUT.getType()).toArray(new String[0])).permitAll()"
+      },
+      {
+        "ref": "eladmin-system/src/main/java/me/zhengjie/modules/security/config/SpringSecurityConfig.java:117",
+        "text": ".antMatchers(HttpMethod.PATCH, anonymousUrls.get(RequestMethodEnum.PATCH.getType()).toArray(new String[0])).permitAll()"
+      },
+      {
+        "ref": "eladmin-system/src/main/java/me/zhengjie/modules/security/config/SpringSecurityConfig.java:119",
+        "text": ".antMatchers(HttpMethod.DELETE, anonymousUrls.get(RequestMethodEnum.DELETE.getType()).toArray(new String[0])).permitAll()"
+      },
+      {
+        "ref": "eladmin-system/src/main/java/me/zhengjie/modules/security/config/SpringSecurityConfig.java:121",
+        "text": ".antMatchers(anonymousUrls.get(RequestMethodEnum.ALL.getType()).toArray(new String[0])).permitAll()"
+      },
+      {
+        "ref": "eladmin-system/src/main/java/me/zhengjie/modules/security/config/SpringSecurityConfig.java:123",
+        "text": ".anyRequest().authenticated()"
+      }
+    ],
+    "request_level_rules_total": 17,
+    "security_properties": [],
+    "spring_boot_versions_declared": [
+      "2.7.18",
+      "3.0.3",
+      "3.17.1"
+    ]
+  },
+  "hb0730_boot-admin": {
+    "annotation_form_examples": {
+      "@PreAuthorize literal any-of roles/authorities": {
+        "ref": "modules/sys-module/sys-biz/src/main/java/com/hb0730/basic/controller/BasPostController.java:65",
+        "text": "@PreAuthorize(\"hasAnyAuthority('bas:post:page')\")"
+      },
+      "@PreAuthorize literal single role/authority": {
+        "ref": "modules/sys-module/sys-biz/src/main/java/com/hb0730/basic/controller/BasOrgController.java:60",
+        "text": "@PreAuthorize(\"hasAuthority('bas:org:query')\")"
+      }
+    },
+    "annotation_forms": {
+      "@PreAuthorize literal any-of roles/authorities": 51,
+      "@PreAuthorize literal single role/authority": 25
+    },
+    "commit": "c429b634b05ea971d8022bc4da17e86ebaf4e6d0",
+    "commit_date": "2024-05-30",
+    "counts": {
+      "build_files": 31,
+      "main_java_files": 400
+    },
+    "entity_declarations": 26,
+    "entity_refs": [
+      "modules/sys-module/sys-biz/src/main/java/com/hb0730/basic/domain/entity/BasNoticeRecord.java:25",
+      "modules/sys-module/sys-biz/src/main/java/com/hb0730/basic/domain/entity/BasOrg.java:27",
+      "modules/sys-module/sys-biz/src/main/java/com/hb0730/basic/domain/entity/BasPermission.java:24",
+      "modules/sys-module/sys-biz/src/main/java/com/hb0730/basic/domain/entity/BasPost.java:22",
+      "modules/sys-module/sys-biz/src/main/java/com/hb0730/basic/domain/entity/BasRole.java:26",
+      "modules/sys-module/sys-biz/src/main/java/com/hb0730/basic/domain/entity/BasRoleData.java:20",
+      "modules/sys-module/sys-biz/src/main/java/com/hb0730/basic/domain/entity/BasRolePermission.java:20",
+      "modules/sys-module/sys-biz/src/main/java/com/hb0730/basic/domain/entity/BasUser.java:27",
+      "modules/sys-module/sys-biz/src/main/java/com/hb0730/basic/domain/entity/BasUserPost.java:20",
+      "modules/sys-module/sys-biz/src/main/java/com/hb0730/basic/domain/entity/BasUserRole.java:20",
+      "modules/sys-module/sys-biz/src/main/java/com/hb0730/common/domain/entity/Attachment.java:21",
+      "modules/sys-module/sys-biz/src/main/java/com/hb0730/sys/domain/entity/SysArea.java:20",
+      "modules/sys-module/sys-biz/src/main/java/com/hb0730/sys/domain/entity/SysDict.java:26",
+      "modules/sys-module/sys-biz/src/main/java/com/hb0730/sys/domain/entity/SysDictItem.java:24",
+      "modules/sys-module/sys-biz/src/main/java/com/hb0730/sys/domain/entity/SysNotice.java:22",
+      "modules/sys-module/sys-biz/src/main/java/com/hb0730/sys/domain/entity/SysOssConfig.java:21",
+      "modules/sys-module/sys-biz/src/main/java/com/hb0730/sys/domain/entity/SysPermission.java:24",
+      "modules/sys-module/sys-biz/src/main/java/com/hb0730/sys/domain/entity/SysProduct.java:28",
+      "modules/sys-module/sys-biz/src/main/java/com/hb0730/sys/domain/entity/SysProductPermission.java:20",
+      "modules/sys-module/sys-biz/src/main/java/com/hb0730/sys/domain/entity/SysQuartzJob.java:21",
+      "modules/sys-module/sys-biz/src/main/java/com/hb0730/sys/domain/entity/SysRole.java:25",
+      "modules/sys-module/sys-biz/src/main/java/com/hb0730/sys/domain/entity/SysRolePermission.java:18",
+      "modules/sys-module/sys-biz/src/main/java/com/hb0730/sys/domain/entity/SysTenant.java:28",
+      "modules/sys-module/sys-biz/src/main/java/com/hb0730/sys/domain/entity/SysTenantPermission.java:25",
+      "modules/sys-module/sys-biz/src/main/java/com/hb0730/sys/domain/entity/SysUser.java:26",
+      "modules/sys-module/sys-biz/src/main/java/com/hb0730/sys/domain/entity/SysUserRole.java:20"
+    ],
+    "history": {
+      "commits_touching_main_java": 37,
+      "commits_whose_diff_matches_security_rule": 7,
+      "non_merge_commits": 42,
+      "security_rule": "@PreAuthorize|@PostAuthorize|@Secured|@RolesAllowed|permitAll|authorizeHttpRequests|authorizeRequests|SecurityFilterChain|HttpSecurity"
+    },
+    "licence_files": [
+      {
+        "first_line": "MIT License",
+        "path": "LICENSE",
+        "sha256": "3735a2af9233aa5715bc768ad807429523043b3e653c81b520c7108b7183b17c"
+      }
+    ],
+    "method_security_enablement": [
+      {
+        "ref": "commons/common-security/src/main/java/com/hb0730/security/config/WebSecurityConfiguration.java:45",
+        "text": "@EnableMethodSecurity"
+      }
+    ],
+    "repository": "https://github.com/hb0730/boot-admin.git",
+    "request_level_rules": [
+      {
+        "ref": "commons/common-security/src/main/java/com/hb0730/security/config/WebSecurityConfiguration.java:107",
+        "text": ".authorizeHttpRequests("
+      },
+      {
+        "ref": "commons/common-security/src/main/java/com/hb0730/security/config/WebSecurityConfiguration.java:108",
+        "text": "authorizeRequests ->"
+      },
+      {
+        "ref": "commons/common-security/src/main/java/com/hb0730/security/config/WebSecurityConfiguration.java:110",
+        "text": "authorizeRequests"
+      },
+      {
+        "ref": "commons/common-security/src/main/java/com/hb0730/security/config/WebSecurityConfiguration.java:119",
+        "text": ").permitAll()"
+      },
+      {
+        "ref": "commons/common-security/src/main/java/com/hb0730/security/config/WebSecurityConfiguration.java:132",
+        "text": ").permitAll()"
+      },
+      {
+        "ref": "commons/common-security/src/main/java/com/hb0730/security/config/WebSecurityConfiguration.java:134",
+        "text": ".requestMatchers(\"/auth/login\").permitAll()"
+      },
+      {
+        "ref": "commons/common-security/src/main/java/com/hb0730/security/config/WebSecurityConfiguration.java:136",
+        "text": ".requestMatchers(HttpMethod.OPTIONS, \"/**\").permitAll()"
+      },
+      {
+        "ref": "commons/common-security/src/main/java/com/hb0730/security/config/WebSecurityConfiguration.java:138",
+        "text": ".requestMatchers(\"/file/**\", \"/avatar/**\").permitAll()"
+      },
+      {
+        "ref": "commons/common-security/src/main/java/com/hb0730/security/config/WebSecurityConfiguration.java:140",
+        "text": ".requestMatchers(anonymousUrl.get(RequestMethodEnum.ALL).toArray(new String[0])).permitAll()"
+      },
+      {
+        "ref": "commons/common-security/src/main/java/com/hb0730/security/config/WebSecurityConfiguration.java:141",
+        "text": ".requestMatchers(HttpMethod.GET, anonymousUrl.get(RequestMethodEnum.GET).toArray(new String[0])).permitAll()"
+      },
+      {
+        "ref": "commons/common-security/src/main/java/com/hb0730/security/config/WebSecurityConfiguration.java:142",
+        "text": ".requestMatchers(HttpMethod.HEAD, anonymousUrl.get(RequestMethodEnum.HEAD).toArray(new String[0])).permitAll()"
+      },
+      {
+        "ref": "commons/common-security/src/main/java/com/hb0730/security/config/WebSecurityConfiguration.java:143",
+        "text": ".requestMatchers(HttpMethod.POST, anonymousUrl.get(RequestMethodEnum.POST).toArray(new String[0])).permitAll()"
+      },
+      {
+        "ref": "commons/common-security/src/main/java/com/hb0730/security/config/WebSecurityConfiguration.java:144",
+        "text": ".requestMatchers(HttpMethod.PUT, anonymousUrl.get(RequestMethodEnum.PUT).toArray(new String[0])).permitAll()"
+      },
+      {
+        "ref": "commons/common-security/src/main/java/com/hb0730/security/config/WebSecurityConfiguration.java:145",
+        "text": ".requestMatchers(HttpMethod.PATCH, anonymousUrl.get(RequestMethodEnum.PATCH).toArray(new String[0])).permitAll()"
+      },
+      {
+        "ref": "commons/common-security/src/main/java/com/hb0730/security/config/WebSecurityConfiguration.java:146",
+        "text": ".requestMatchers(HttpMethod.DELETE, anonymousUrl.get(RequestMethodEnum.DELETE).toArray(new String[0])).permitAll()"
+      },
+      {
+        "ref": "commons/common-security/src/main/java/com/hb0730/security/config/WebSecurityConfiguration.java:147",
+        "text": ".requestMatchers(HttpMethod.OPTIONS, anonymousUrl.get(RequestMethodEnum.OPTIONS).toArray(new String[0])).permitAll()"
+      },
+      {
+        "ref": "commons/common-security/src/main/java/com/hb0730/security/config/WebSecurityConfiguration.java:148",
+        "text": ".requestMatchers(HttpMethod.TRACE, anonymousUrl.get(RequestMethodEnum.TRACE).toArray(new String[0])).permitAll()"
+      },
+      {
+        "ref": "commons/common-security/src/main/java/com/hb0730/security/config/WebSecurityConfiguration.java:150",
+        "text": ".anyRequest().authenticated()"
+      }
+    ],
+    "request_level_rules_total": 18,
+    "security_properties": [],
+    "spring_boot_versions_declared": [
+      "3.2.5"
+    ]
+  },
+  "jhipster_jhipster-sample-app": {
+    "annotation_form_examples": {
+      "@PreAuthorize constant or concatenation": {
+        "ref": "src/main/java/io/github/jhipster/sample/web/rest/UserResource.java:106",
+        "text": "@PreAuthorize(\"hasAuthority(\\\"\" + AuthoritiesConstants.ADMIN + \"\\\")\")"
+      },
+      "@PreAuthorize literal any-of roles/authorities": {
+        "ref": "src/main/java/io/github/jhipster/sample/web/rest/AuthorityResource.java:50",
+        "text": "@PreAuthorize(\"hasAnyAuthority('ROLE_ADMIN')\")"
+      }
+    },
+    "annotation_forms": {
+      "@PreAuthorize constant or concatenation": 5,
+      "@PreAuthorize literal any-of roles/authorities": 4
+    },
+    "commit": "6b000b5d23a36c45e01472471b84a44fa2464044",
+    "commit_date": "2026-09-17",
+    "counts": {
+      "build_files": 1,
+      "main_java_files": 81
+    },
+    "entity_declarations": 5,
+    "entity_refs": [
+      "src/main/java/io/github/jhipster/sample/domain/Authority.java:16",
+      "src/main/java/io/github/jhipster/sample/domain/BankAccount.java:17",
+      "src/main/java/io/github/jhipster/sample/domain/Label.java:16",
+      "src/main/java/io/github/jhipster/sample/domain/Operation.java:18",
+      "src/main/java/io/github/jhipster/sample/domain/User.java:24"
+    ],
+    "history": {
+      "commits_touching_main_java": 268,
+      "commits_whose_diff_matches_security_rule": 49,
+      "non_merge_commits": 449,
+      "security_rule": "@PreAuthorize|@PostAuthorize|@Secured|@RolesAllowed|permitAll|authorizeHttpRequests|authorizeRequests|SecurityFilterChain|HttpSecurity"
+    },
+    "licence_files": [
+      {
+        "first_line": "Copyright 2015-2023 the original author or authors from the JHipster project",
+        "path": "LICENSE.txt",
+        "sha256": "be304eadb6744cc7d260966f80f195fce43388caf9b4fe3866476a9ada89d415"
+      }
+    ],
+    "method_security_enablement": [
+      {
+        "ref": "src/main/java/io/github/jhipster/sample/config/SecurityConfiguration.java:27",
+        "text": "@EnableMethodSecurity(securedEnabled = true)"
+      }
+    ],
+    "repository": "https://github.com/jhipster/jhipster-sample-app.git",
+    "request_level_rules": [
+      {
+        "ref": "src/main/java/io/github/jhipster/sample/config/SecurityConfiguration.java:60",
+        "text": ".authorizeHttpRequests(authz ->"
+      },
+      {
+        "ref": "src/main/java/io/github/jhipster/sample/config/SecurityConfiguration.java:63",
+        "text": ".requestMatchers(\"/index.html\", \"/*.js\", \"/*.txt\", \"/*.json\", \"/*.map\", \"/*.css\").permitAll()"
+      },
+      {
+        "ref": "src/main/java/io/github/jhipster/sample/config/SecurityConfiguration.java:64",
+        "text": ".requestMatchers(\"/*.ico\", \"/*.png\", \"/*.svg\", \"/*.webapp\").permitAll()"
+      },
+      {
+        "ref": "src/main/java/io/github/jhipster/sample/config/SecurityConfiguration.java:65",
+        "text": ".requestMatchers(\"/content/**\").permitAll()"
+      },
+      {
+        "ref": "src/main/java/io/github/jhipster/sample/config/SecurityConfiguration.java:66",
+        "text": ".requestMatchers(\"/resources/**\").permitAll()"
+      },
+      {
+        "ref": "src/main/java/io/github/jhipster/sample/config/SecurityConfiguration.java:67",
+        "text": ".requestMatchers(\"/swagger-ui/**\").permitAll()"
+      },
+      {
+        "ref": "src/main/java/io/github/jhipster/sample/config/SecurityConfiguration.java:68",
+        "text": ".requestMatchers(HttpMethod.POST, \"/api/authenticate\").permitAll()"
+      },
+      {
+        "ref": "src/main/java/io/github/jhipster/sample/config/SecurityConfiguration.java:69",
+        "text": ".requestMatchers(HttpMethod.GET, \"/api/authenticate\").permitAll()"
+      },
+      {
+        "ref": "src/main/java/io/github/jhipster/sample/config/SecurityConfiguration.java:70",
+        "text": ".requestMatchers(\"/api/register\").permitAll()"
+      },
+      {
+        "ref": "src/main/java/io/github/jhipster/sample/config/SecurityConfiguration.java:71",
+        "text": ".requestMatchers(\"/api/activate\").permitAll()"
+      },
+      {
+        "ref": "src/main/java/io/github/jhipster/sample/config/SecurityConfiguration.java:72",
+        "text": ".requestMatchers(\"/api/account/reset-password/init\").permitAll()"
+      },
+      {
+        "ref": "src/main/java/io/github/jhipster/sample/config/SecurityConfiguration.java:73",
+        "text": ".requestMatchers(\"/api/account/reset-password/finish\").permitAll()"
+      },
+      {
+        "ref": "src/main/java/io/github/jhipster/sample/config/SecurityConfiguration.java:75",
+        "text": ".requestMatchers(\"/api/**\").authenticated()"
+      },
+      {
+        "ref": "src/main/java/io/github/jhipster/sample/config/SecurityConfiguration.java:77",
+        "text": ".requestMatchers(\"/management/health\").permitAll()"
+      },
+      {
+        "ref": "src/main/java/io/github/jhipster/sample/config/SecurityConfiguration.java:78",
+        "text": ".requestMatchers(\"/management/health/**\").permitAll()"
+      },
+      {
+        "ref": "src/main/java/io/github/jhipster/sample/config/SecurityConfiguration.java:79",
+        "text": ".requestMatchers(\"/management/info\").permitAll()"
+      },
+      {
+        "ref": "src/main/java/io/github/jhipster/sample/config/SecurityConfiguration.java:80",
+        "text": ".requestMatchers(\"/management/prometheus\").permitAll()"
+      },
+      {
+        "ref": "src/main/java/io/github/jhipster/sample/config/SecurityConfiguration.java:91",
+        "text": "http.authorizeHttpRequests(authz -> authz.requestMatchers(\"/h2-console/**\").permitAll());"
+      }
+    ],
+    "request_level_rules_total": 18,
+    "security_properties": [],
+    "spring_boot_versions_declared": [
+      "0.1.0",
+      "4.1.1"
+    ]
+  },
+  "murraco_spring-boot-jwt": {
+    "annotation_form_examples": {
+      "@PreAuthorize combined expression": {
+        "ref": "src/main/java/murraco/controller/UserController.java:91",
+        "text": "@PreAuthorize(\"hasRole('ROLE_ADMIN') or hasRole('ROLE_CLIENT')\")"
+      },
+      "@PreAuthorize literal single role/authority": {
+        "ref": "src/main/java/murraco/controller/UserController.java:64",
+        "text": "@PreAuthorize(\"hasRole('ROLE_ADMIN')\")"
+      }
+    },
+    "annotation_forms": {
+      "@PreAuthorize combined expression": 1,
+      "@PreAuthorize literal single role/authority": 2
+    },
+    "commit": "72b5b8a24db42cdc514c9f6870f046d7039aada9",
+    "commit_date": "2026-10-06",
+    "counts": {
+      "build_files": 1,
+      "main_java_files": 20
+    },
+    "entity_declarations": 2,
+    "entity_refs": [
+      "src/main/java/murraco/model/AppUser.java:17",
+      "src/main/java/murraco/model/RefreshToken.java:20"
+    ],
+    "history": {
+      "commits_touching_main_java": 18,
+      "commits_whose_diff_matches_security_rule": 5,
+      "non_merge_commits": 61,
+      "security_rule": "@PreAuthorize|@PostAuthorize|@Secured|@RolesAllowed|permitAll|authorizeHttpRequests|authorizeRequests|SecurityFilterChain|HttpSecurity"
+    },
+    "licence_files": [
+      {
+        "first_line": "MIT License",
+        "path": "LICENSE",
+        "sha256": "741e097b9deeaed898cbc81b01616d1578ccb2d78d80c95aa8c164c43dd91571"
+      }
+    ],
+    "method_security_enablement": [
+      {
+        "ref": "src/main/java/murraco/security/WebSecurityConfig.java:21",
+        "text": "@EnableMethodSecurity(prePostEnabled = true)"
+      }
+    ],
+    "repository": "https://github.com/murraco/spring-boot-jwt.git",
+    "request_level_rules": [
+      {
+        "ref": "src/main/java/murraco/security/WebSecurityConfig.java:31",
+        "text": "http.authorizeHttpRequests(auth -> auth"
+      },
+      {
+        "ref": "src/main/java/murraco/security/WebSecurityConfig.java:32",
+        "text": ".requestMatchers(\"/users/signin\", \"/users/signup\", \"/users/refresh\", \"/users/logout\").permitAll()"
+      },
+      {
+        "ref": "src/main/java/murraco/security/WebSecurityConfig.java:33",
+        "text": ".requestMatchers(\"/h2-console/**\").permitAll()"
+      },
+      {
+        "ref": "src/main/java/murraco/security/WebSecurityConfig.java:34",
+        "text": ".requestMatchers(\"/v3/api-docs/**\", \"/swagger-ui/**\", \"/swagger-ui.html\").permitAll()"
+      },
+      {
+        "ref": "src/main/java/murraco/security/WebSecurityConfig.java:35",
+        "text": ".anyRequest().authenticated());"
+      }
+    ],
+    "request_level_rules_total": 5,
+    "security_properties": [],
+    "spring_boot_versions_declared": [
+      "3.5.13"
+    ]
+  },
+  "spring-petclinic_spring-petclinic-rest": {
+    "annotation_form_examples": {
+      "@PreAuthorize bean reference (@bean...)": {
+        "ref": "src/main/java/org/springframework/samples/petclinic/rest/controller/v1/OwnerRestControllerV1.java:74",
+        "text": "@PreAuthorize(\"hasRole(@roles.OWNER_ADMIN)\")"
+      }
+    },
+    "annotation_forms": {
+      "@PreAuthorize bean reference (@bean...)": 36
+    },
+    "commit": "3c1dadd3bcc6a1f2280382244d3681e6a23802a1",
+    "commit_date": "2026-11-25",
+    "counts": {
+      "build_files": 1,
+      "main_java_files": 87
+    },
+    "entity_declarations": 8,
+    "entity_refs": [
+      "src/main/java/org/springframework/samples/petclinic/model/Owner.java:34",
+      "src/main/java/org/springframework/samples/petclinic/model/Pet.java:31",
+      "src/main/java/org/springframework/samples/petclinic/model/PetType.java:25",
+      "src/main/java/org/springframework/samples/petclinic/model/Role.java:12",
+      "src/main/java/org/springframework/samples/petclinic/model/Specialty.java:26",
+      "src/main/java/org/springframework/samples/petclinic/model/User.java:16",
+      "src/main/java/org/springframework/samples/petclinic/model/Vet.java:32",
+      "src/main/java/org/springframework/samples/petclinic/model/Visit.java:28"
+    ],
+    "history": {
+      "commits_touching_main_java": 277,
+      "commits_whose_diff_matches_security_rule": 20,
+      "non_merge_commits": 803,
+      "security_rule": "@PreAuthorize|@PostAuthorize|@Secured|@RolesAllowed|permitAll|authorizeHttpRequests|authorizeRequests|SecurityFilterChain|HttpSecurity"
+    },
+    "licence_files": [
+      {
+        "first_line": "Apache License",
+        "path": "LICENSE.txt",
+        "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+      }
+    ],
+    "method_security_enablement": [
+      {
+        "ref": "src/main/java/org/springframework/samples/petclinic/security/BasicAuthenticationConfig.java:19",
+        "text": "@EnableMethodSecurity(prePostEnabled = true) // Enable @PreAuthorize method-level security"
+      }
+    ],
+    "repository": "https://github.com/spring-petclinic/spring-petclinic-rest.git",
+    "request_level_rules": [
+      {
+        "ref": "src/main/java/org/springframework/samples/petclinic/security/BasicAuthenticationConfig.java:38",
+        "text": ".authorizeHttpRequests((authz) -> authz"
+      },
+      {
+        "ref": "src/main/java/org/springframework/samples/petclinic/security/BasicAuthenticationConfig.java:39",
+        "text": ".anyRequest().authenticated())"
+      },
+      {
+        "ref": "src/main/java/org/springframework/samples/petclinic/security/DisableSecurityConfig.java:24",
+        "text": ".authorizeHttpRequests((authz) -> authz"
+      },
+      {
+        "ref": "src/main/java/org/springframework/samples/petclinic/security/DisableSecurityConfig.java:25",
+        "text": ".anyRequest().permitAll()"
+      }
+    ],
+    "request_level_rules_total": 4,
+    "security_properties": [
+      {
+        "ref": "src/main/resources/application.properties:49",
+        "text": "petclinic.security.enable=false"
+      }
+    ],
+    "spring_boot_versions_declared": [
+      "4.1.2"
+    ]
+  },
+  "sqshq_piggymetrics": {
+    "annotation_form_examples": {
+      "@PreAuthorize SpEL with method arguments or oauth2 (#...)": {
+        "ref": "account-service/src/main/java/com/piggymetrics/account/controller/AccountController.java:19",
+        "text": "@PreAuthorize(\"#oauth2.hasScope('server') or #name.equals('demo')\")"
+      }
+    },
+    "annotation_forms": {
+      "@PreAuthorize SpEL with method arguments or oauth2 (#...)": 4
+    },
+    "commit": "6bb2cf9ddbca980b664d3edbb6ff775d75369278",
+    "commit_date": "2021-11-15",
+    "counts": {
+      "build_files": 10,
+      "main_java_files": 72
+    },
+    "entity_declarations": 5,
+    "entity_refs": [
+      "account-service/src/main/java/com/piggymetrics/account/domain/Account.java:13",
+      "auth-service/src/main/java/com/piggymetrics/auth/domain/User.java:10",
+      "notification-service/src/main/java/com/piggymetrics/notification/domain/Recipient.java:11",
+      "statistics-service/src/main/java/com/piggymetrics/statistics/domain/Account.java:10",
+      "statistics-service/src/main/java/com/piggymetrics/statistics/domain/timeseries/DataPoint.java:15"
+    ],
+    "history": {
+      "commits_touching_main_java": 89,
+      "commits_whose_diff_matches_security_rule": 17,
+      "non_merge_commits": 258,
+      "security_rule": "@PreAuthorize|@PostAuthorize|@Secured|@RolesAllowed|permitAll|authorizeHttpRequests|authorizeRequests|SecurityFilterChain|HttpSecurity"
+    },
+    "licence_files": [
+      {
+        "first_line": "The MIT License (MIT)",
+        "path": "LICENCE",
+        "sha256": "3872a7cf2989d7ce9bb30c870bb7763db00db7d3848ce9b35f51872d2bfffc97"
+      }
+    ],
+    "method_security_enablement": [
+      {
+        "ref": "account-service/src/main/java/com/piggymetrics/account/AccountApplication.java:16",
+        "text": "@EnableGlobalMethodSecurity(prePostEnabled = true)"
+      },
+      {
+        "ref": "auth-service/src/main/java/com/piggymetrics/auth/AuthApplication.java:12",
+        "text": "@EnableGlobalMethodSecurity(prePostEnabled = true)"
+      },
+      {
+        "ref": "notification-service/src/main/java/com/piggymetrics/notification/NotificationServiceApplication.java:22",
+        "text": "@EnableGlobalMethodSecurity(prePostEnabled = true)"
+      },
+      {
+        "ref": "statistics-service/src/main/java/com/piggymetrics/statistics/StatisticsApplication.java:25",
+        "text": "@EnableGlobalMethodSecurity(prePostEnabled = true)"
+      }
+    ],
+    "repository": "https://github.com/sqshq/piggymetrics.git",
+    "request_level_rules": [
+      {
+        "ref": "account-service/src/main/java/com/piggymetrics/account/config/ResourceServerConfig.java:56",
+        "text": "http.authorizeRequests()"
+      },
+      {
+        "ref": "account-service/src/main/java/com/piggymetrics/account/config/ResourceServerConfig.java:57",
+        "text": ".antMatchers(\"/\" , \"/demo\").permitAll()"
+      },
+      {
+        "ref": "account-service/src/main/java/com/piggymetrics/account/config/ResourceServerConfig.java:58",
+        "text": ".anyRequest().authenticated();"
+      },
+      {
+        "ref": "auth-service/src/main/java/com/piggymetrics/auth/config/OAuth2AuthorizationConfig.java:77",
+        "text": ".tokenKeyAccess(\"permitAll()\")"
+      },
+      {
+        "ref": "auth-service/src/main/java/com/piggymetrics/auth/config/WebSecurityConfig.java:26",
+        "text": ".authorizeRequests().anyRequest().authenticated()"
+      },
+      {
+        "ref": "config/src/main/java/com/piggymetrics/config/SecurityConfig.java:17",
+        "text": ".authorizeRequests()"
+      },
+      {
+        "ref": "config/src/main/java/com/piggymetrics/config/SecurityConfig.java:18",
+        "text": ".antMatchers(\"/actuator/**\").permitAll()"
+      },
+      {
+        "ref": "config/src/main/java/com/piggymetrics/config/SecurityConfig.java:19",
+        "text": ".anyRequest().authenticated()"
+      }
+    ],
+    "request_level_rules_total": 8,
+    "security_properties": [],
+    "spring_boot_versions_declared": [
+      "2.0.3.RELEASE"
+    ]
+  }
+}
