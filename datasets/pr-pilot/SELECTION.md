@@ -19,11 +19,15 @@ record, so the tool cannot influence which changes get labelled.
    Security-relevant commits are oversampled so benign changes include more
    than formatting. Strata sizes are recorded; results are reported per
    stratum.
-4. **Mutations.** Applied only to development-split repositories during
-   debugging and to final-split repositories once, at the freeze. Each
-   mutation's patch is stored under `patches/<record id>.patch` and its
-   SHA-256 recorded. Operator names never appear on labelling sheets.
-5. **Frozen manifest.** The manifest file's SHA-256 is recorded in the work log
-   before sheets are generated. Records are never removed afterwards; a record
-   that cannot be labelled stays in with `INSUFFICIENT_CONTEXT` or a recorded
-   exclusion reason.
+4. **Mutations.** Every mutation, in both splits, is created and its patch
+   stored under `patches/<record id>.patch` (SHA-256 recorded) before labelling
+   starts, so labels can be finished by Dec 3. What waits for the freeze is the
+   RiskGraph scan of final-split records, not the review material. Operator
+   names never appear on labelling sheets.
+5. **Selection manifest.** The seed, date window, strata (rule, population,
+   sampled count) and every repository group's split are stored in a selection
+   manifest (`tools/labeling/selection.schema.json`) together with the record
+   manifest's SHA-256. Sheets are generated only when that hash matches and
+   every record passes its schema; the selection manifest's own SHA-256 goes in
+   the work log. Records are never removed afterwards; a record that cannot be
+   labelled stays in with `INSUFFICIENT_CONTEXT` or a recorded exclusion reason.

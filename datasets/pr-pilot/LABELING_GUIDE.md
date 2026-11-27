@@ -22,6 +22,10 @@ so they must come from reading the source, never from RiskGraph output.
 5. When unsure, choose `INSUFFICIENT_CONTEXT` and say what is missing. That is
    a valid answer, not a failure.
 
+Every sheet row has a `saw_tool_output` column. Fill it with `NO` or `YES`
+honestly: a `YES` row is set aside, never counted, and is not a mistake to hide.
+A blank row is not accepted.
+
 ## Labels
 
 | Label | Meaning |

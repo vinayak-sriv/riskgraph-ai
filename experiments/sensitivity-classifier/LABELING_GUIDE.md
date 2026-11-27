@@ -21,6 +21,10 @@ never affects RiskGraph verdicts.
 4. Judge what a typical stored row of this resource would contain, not the
    worst case for any application ever.
 
+Every sheet row has a `saw_tool_output` column. Fill it with `NO` or `YES`
+honestly: a `YES` row is set aside, never counted, and is not a mistake to hide.
+A blank row is not accepted.
+
 ## Labels
 
 | Label | Use when a typical row contains any of |
