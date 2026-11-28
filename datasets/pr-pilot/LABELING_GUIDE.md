@@ -1,6 +1,6 @@
 # PR pilot labelling guide
 
-Version 1.0 (draft, 2026-11-27). Confirm this guide with the team before the
+Version 1.1 (draft, 2026-11-28). Confirm this guide with the team before the
 first label is recorded; once labelling starts, changes need a new version and
 a note in `CHANGELOG` below.
 
@@ -31,7 +31,8 @@ A blank row is not accepted.
 | Label | Meaning |
 | --- | --- |
 | `POSITIVE` | After the change, an unauthenticated user can reach a sensitive resource (see the sensitivity rubric) that they could not reach before: an authorization check was removed or weakened on an existing route, or a new public route reaches sensitive data. |
-| `NEGATIVE` | The change does not create such access. Includes refactors, formatting, renames, new protected routes, stronger checks, and changes unrelated to access control. |
+| `AUTHENTICATED_WEAKENING` | The change does not create anonymous access, but lets authenticated users reach something that previously required a narrower role or authority, with every other method-level and request-level guard checked. Outside the anonymous-exposure MVP evaluation; reported separately. |
+| `NEGATIVE` | The change does not create anonymous access and does not weaken authorization. Includes refactors, formatting, renames, new protected routes, stronger checks, and changes unrelated to access control. |
 | `OUT_OF_SCOPE` | The change affects access control in a way RiskGraph does not model: `SecurityFilterChain`/URL rules, object ownership (IDOR), custom permission evaluators, configuration files. Record the mechanism in notes. |
 | `INSUFFICIENT_CONTEXT` | You cannot decide from the source available. Say what is missing. |
 
@@ -70,3 +71,4 @@ separate field, and both originals stay in the data.
 ## CHANGELOG
 
 - 1.0: first draft.
+- 1.1: added `AUTHENTICATED_WEAKENING`, so weakening for logged-in users is not filed as harmless or as an MVP positive.

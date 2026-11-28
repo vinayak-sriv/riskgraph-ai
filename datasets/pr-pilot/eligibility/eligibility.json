@@ -1,10 +1,10 @@
 {
-  "schema_version": "0.1-draft",
+  "schema_version": "0.2-draft",
   "created_at": "2026-11-27",
   "stage": "eligibility, before any sample generation or RiskGraph scan",
   "inspection": "Source and history read with git show/log on the pinned commit; no checkout, build, script or application run.",
   "analyzer_simple_form": "single literal hasRole/hasAuthority([A-Za-z0-9_:-]+), per AnnotationAuthorizationExtractor.isSimple (services/java-analyzer/.../AnnotationAuthorizationExtractor.java:46-52)",
-  "analyzer_filter_chain_scope": "Partial: exact-path requestMatchers and anyRequest inside a method returning SecurityFilterChain (AuthorizationResolver.java:13-17, 52-58); other filter-chain semantics are outside scope. Tool behaviour on these repositories is measured in the development evaluation, not predicted here.",
+  "analyzer_filter_chain_scope": "Unresolved. AuthorizationResolver has no production callers. When a method returning SecurityFilterChain exists, SpringEndpointExtractor adds UNRESOLVED_SECURITY_FILTER_CHAIN and gives every endpoint without annotation-based authentication LOW authorization confidence (SpringEndpointExtractor.java:126-136, 256-264). Request-level rules are therefore not modelled; tool behaviour is measured in the development evaluation, not predicted.",
   "facts_file": "facts.json",
   "facts_generator": "tools/labeling/eligibility_facts.py",
   "repositories": [
@@ -43,21 +43,24 @@
       "analyzer_simple_annotations": 0,
       "intended_use": [
         "classifier_records",
-        "benign_changes",
+        "candidate_changes_for_review",
         "analysis_limit_cases"
       ],
-      "positive_candidates": "NONE_FROM_ANNOTATION_REMOVAL",
+      "positive_candidates": "NONE_SUPPORTED",
       "rationale": "All 36 annotations use bean references (hasRole(@roles.X)), not the analyzer's simple form. In the default configuration annotations are not enforced; with security enabled every request already requires authentication, so removing an annotation cannot by itself create anonymous access.",
       "annotation_forms": {
         "@PreAuthorize bean reference (@bean...)": 36
       },
       "entity_declarations": 8,
       "history": {
-        "commits_touching_main_java": 277,
-        "commits_whose_diff_matches_security_rule": 20,
-        "non_merge_commits": 803
+        "candidate_commits_in_security_stratum": 58,
+        "candidate_commits_touching_main_java": 277,
+        "non_merge_commits": 803,
+        "note": "Candidate commits before any date window; human review decides which are benign."
       },
-      "split": "UNASSIGNED"
+      "split": "UNASSIGNED",
+      "authenticated_weakening_candidates": "Not in the default configuration (method security off); only meaningful with petclinic.security.enable=true.",
+      "mutation_rule": "Every proposed mutation needs endpoint-specific evidence that effective authorization changes (other method or request-level guards checked) and its evidence level."
     },
     {
       "clone": "jhipster_jhipster-sample-app",
@@ -93,23 +96,25 @@
       "analyzer_simple_annotations": 0,
       "intended_use": [
         "classifier_records",
-        "benign_changes",
-        "analysis_limit_cases",
-        "positive_candidate_via_request_rule"
+        "candidate_changes_for_review",
+        "analysis_limit_cases"
       ],
-      "positive_candidates": "REQUEST_LEVEL_ONLY",
-      "rationale": "Annotations concatenate constants (5) or use hasAnyAuthority (4); none is the analyzer's simple form. /api/** stays authenticated, so annotation removal alone gives authenticated access, not anonymous. Anonymous exposure needs a request-rule change (an exact path added to a permitAll matcher), which falls in the analyzer's partial exact-path filter-chain subset (AuthorizationResolver.java:13-17); whether it is resolved is measured, not assumed.",
+      "positive_candidates": "NONE_SUPPORTED",
+      "rationale": "Annotations concatenate constants (5) or use hasAnyAuthority (4); none is the analyzer's simple form. /api/** stays authenticated, so annotation removal alone gives authenticated access, not anonymous.",
       "annotation_forms": {
         "@PreAuthorize constant or concatenation": 5,
         "@PreAuthorize literal any-of roles/authorities": 4
       },
       "entity_declarations": 5,
       "history": {
-        "commits_touching_main_java": 268,
-        "commits_whose_diff_matches_security_rule": 49,
-        "non_merge_commits": 449
+        "candidate_commits_in_security_stratum": 74,
+        "candidate_commits_touching_main_java": 268,
+        "non_merge_commits": 449,
+        "note": "Candidate commits before any date window; human review decides which are benign."
       },
-      "split": "UNASSIGNED"
+      "split": "UNASSIGNED",
+      "authenticated_weakening_candidates": "Possible, endpoint by endpoint: /api/admin/** already requires ADMIN at request level (SecurityConfiguration.java:74), so removing an annotation there can leave authorization unchanged.",
+      "mutation_rule": "Every proposed mutation needs endpoint-specific evidence that effective authorization changes (other method or request-level guards checked) and its evidence level."
     },
     {
       "clone": "hb0730_boot-admin",
@@ -144,22 +149,25 @@
       "analyzer_simple_annotations": 25,
       "intended_use": [
         "classifier_records",
-        "benign_changes",
+        "candidate_changes_for_review",
         "analysis_limit_cases"
       ],
-      "positive_candidates": "CUSTOM_ANONYMOUS_ANNOTATION_ONLY",
-      "rationale": "25 simple and 51 hasAnyAuthority annotations. Global authentication means annotation removal yields authenticated access. Anonymous access is granted through the custom @AnonymousAccess annotation, which RiskGraph does not model: such mutations are analysis-limit cases. Only 42 commits, so few mined changes.",
+      "positive_candidates": "NONE_SUPPORTED",
+      "rationale": "25 simple and 51 hasAnyAuthority annotations. Global authentication means annotation removal yields authenticated access. Anonymous access uses the custom @AnonymousAccess annotation, which RiskGraph does not model. Only 42 commits, so few mined changes.",
       "annotation_forms": {
         "@PreAuthorize literal any-of roles/authorities": 51,
         "@PreAuthorize literal single role/authority": 25
       },
       "entity_declarations": 26,
       "history": {
-        "commits_touching_main_java": 37,
-        "commits_whose_diff_matches_security_rule": 7,
-        "non_merge_commits": 42
+        "candidate_commits_in_security_stratum": 10,
+        "candidate_commits_touching_main_java": 37,
+        "non_merge_commits": 42,
+        "note": "Candidate commits before any date window; human review decides which are benign."
       },
-      "split": "UNASSIGNED"
+      "split": "UNASSIGNED",
+      "authenticated_weakening_candidates": "Possible, endpoint by endpoint: global authentication remains (WebSecurityConfiguration.java:150); other guards must be checked per endpoint.",
+      "mutation_rule": "Every proposed mutation needs endpoint-specific evidence that effective authorization changes (other method or request-level guards checked) and its evidence level."
     },
     {
       "clone": "murraco_spring-boot-jwt",
@@ -192,23 +200,25 @@
       },
       "analyzer_simple_annotations": 2,
       "intended_use": [
-        "benign_changes",
-        "analysis_limit_cases",
-        "positive_candidate_via_request_rule"
+        "candidate_changes_for_review",
+        "analysis_limit_cases"
       ],
-      "positive_candidates": "REQUEST_LEVEL_ONLY",
-      "rationale": "2 simple hasRole literals and 1 combined expression. Removing an annotation still leaves authentication required. An exact path added to the existing permitAll requestMatchers would create anonymous access. Only 2 entities and 18 relevant commits: small.",
+      "positive_candidates": "NONE_SUPPORTED",
+      "rationale": "2 simple hasRole literals and 1 combined expression. Removing an annotation still leaves authentication required. Only 2 entities and 18 relevant commits: small.",
       "annotation_forms": {
         "@PreAuthorize combined expression": 1,
         "@PreAuthorize literal single role/authority": 2
       },
       "entity_declarations": 2,
       "history": {
-        "commits_touching_main_java": 18,
-        "commits_whose_diff_matches_security_rule": 5,
-        "non_merge_commits": 61
+        "candidate_commits_in_security_stratum": 5,
+        "candidate_commits_touching_main_java": 18,
+        "non_merge_commits": 61,
+        "note": "Candidate commits before any date window; human review decides which are benign."
       },
-      "split": "UNASSIGNED"
+      "split": "UNASSIGNED",
+      "authenticated_weakening_candidates": "Possible, endpoint by endpoint: global authentication remains (WebSecurityConfig.java:35). Adding a path to permitAll does not expose an endpoint whose method-level role check remains.",
+      "mutation_rule": "Every proposed mutation needs endpoint-specific evidence that effective authorization changes (other method or request-level guards checked) and its evidence level."
     },
     {
       "clone": "abhi9720_BankingPortal-API",
@@ -242,18 +252,21 @@
       "analyzer_simple_annotations": 0,
       "intended_use": [
         "classifier_records",
-        "benign_changes"
+        "candidate_changes_for_review"
       ],
-      "positive_candidates": "NONE",
+      "positive_candidates": "NONE_SUPPORTED",
       "rationale": "No method annotations to mutate; public paths come from a constant array. Entities are labelled individually from metadata, not assumed sensitive because the domain is banking.",
       "annotation_forms": {},
       "entity_declarations": 6,
       "history": {
-        "commits_touching_main_java": 39,
-        "commits_whose_diff_matches_security_rule": 8,
-        "non_merge_commits": 68
+        "candidate_commits_in_security_stratum": 12,
+        "candidate_commits_touching_main_java": 39,
+        "non_merge_commits": 68,
+        "note": "Candidate commits before any date window; human review decides which are benign."
       },
-      "split": "UNASSIGNED"
+      "split": "UNASSIGNED",
+      "authenticated_weakening_candidates": "None: no method annotations.",
+      "mutation_rule": "Every proposed mutation needs endpoint-specific evidence that effective authorization changes (other method or request-level guards checked) and its evidence level."
     },
     {
       "clone": "sqshq_piggymetrics",
@@ -287,21 +300,24 @@
       "analyzer_simple_annotations": 0,
       "intended_use": [
         "classifier_records",
-        "benign_changes",
+        "candidate_changes_for_review",
         "analysis_limit_cases"
       ],
-      "positive_candidates": "NONE",
+      "positive_candidates": "NONE_SUPPORTED",
       "rationale": "All 4 annotations combine OAuth2 scopes with method-argument expressions, outside the analyzer's model. Last commit 2021-11-15; Spring Boot 2.0.3.",
       "annotation_forms": {
         "@PreAuthorize SpEL with method arguments or oauth2 (#...)": 4
       },
       "entity_declarations": 5,
       "history": {
-        "commits_touching_main_java": 89,
-        "commits_whose_diff_matches_security_rule": 17,
-        "non_merge_commits": 258
+        "candidate_commits_in_security_stratum": 26,
+        "candidate_commits_touching_main_java": 89,
+        "non_merge_commits": 258,
+        "note": "Candidate commits before any date window; human review decides which are benign."
       },
-      "split": "UNASSIGNED"
+      "split": "UNASSIGNED",
+      "authenticated_weakening_candidates": "Possible but expressions mix OAuth2 scopes and method arguments; mainly a limit case.",
+      "mutation_rule": "Every proposed mutation needs endpoint-specific evidence that effective authorization changes (other method or request-level guards checked) and its evidence level."
     },
     {
       "clone": "elunez_eladmin",
@@ -335,21 +351,26 @@
       "analyzer_simple_annotations": 0,
       "intended_use": [
         "classifier_records",
-        "benign_changes",
+        "candidate_changes_for_review",
         "analysis_limit_cases"
       ],
-      "positive_candidates": "NONE",
+      "positive_candidates": "NONE_SUPPORTED",
       "rationale": "All 99 annotations call the custom @el.check(...) bean, and anonymous access uses the custom @AnonymousAccess annotation (17 uses); neither is modelled by RiskGraph.",
       "annotation_forms": {
         "@PreAuthorize bean reference (@bean...)": 99
       },
       "entity_declarations": 21,
       "history": {
-        "commits_touching_main_java": 422,
-        "commits_whose_diff_matches_security_rule": 50,
-        "non_merge_commits": 569
+        "candidate_commits_in_security_stratum": 69,
+        "candidate_commits_touching_main_java": 422,
+        "non_merge_commits": 569,
+        "note": "Candidate commits before any date window; human review decides which are benign."
       },
-      "split": "UNASSIGNED"
+      "split": "UNASSIGNED",
+      "authenticated_weakening_candidates": "Possible but every check is the custom @el.check; mainly a limit case.",
+      "mutation_rule": "Every proposed mutation needs endpoint-specific evidence that effective authorization changes (other method or request-level guards checked) and its evidence level."
     }
-  ]
+  ],
+  "revised_at": "2026-11-28",
+  "positive_summary": "No repository offers a supported anonymous-exposure positive. Pilot recall for supported positives is reported as unavailable unless one is found with endpoint-specific evidence. Authenticated access weakening is kept separate from harmless changes and outside the anonymous-exposure MVP evaluation."
 }

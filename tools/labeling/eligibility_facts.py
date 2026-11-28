@@ -25,13 +25,28 @@ ENTITY = re.compile(r"@(Entity|Document|TableName)\b")
 BOOT = re.compile(
     r"spring-boot[\w-]*(?:</artifactId>\s*<version>|:|['\"]\s*version\s*['\"])\s*([0-9][\w.-]*)"
 )
-HISTORY_RULE = r"@PreAuthorize|@PostAuthorize|@Secured|@RolesAllowed|permitAll|authorizeHttpRequests|authorizeRequests|SecurityFilterChain|HttpSecurity"
+HISTORY_RULE = (
+    r"@PreAuthorize|@PostAuthorize|@Secured|@RolesAllowed|"
+    r"permitAll|authorizeHttpRequests|authorizeRequests|SecurityFilterChain|HttpSecurity|"
+    r"@(Request|Get|Post|Put|Delete|Patch)Mapping|@(Rest)?Controller"
+)
 
 
-def git(repo, *args):
-    return subprocess.run(
-        ["git", "-C", str(repo), *args], check=True, capture_output=True, text=True, timeout=120
+def git(repo, *args, undecodable=None):
+    """Run git and decode its output as UTF-8 regardless of the platform locale.
+
+    Bytes that are not valid UTF-8 are replaced, and the call is recorded in
+    `undecodable` so a reviewer can see which sources were read lossily.
+    """
+    raw = subprocess.run(
+        ["git", "-C", str(repo), *args], check=True, capture_output=True, timeout=120
     ).stdout
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        if undecodable is not None:
+            undecodable.append(" ".join(args))
+        return raw.decode("utf-8", errors="replace")
 
 
 def form(expression):
@@ -55,6 +70,7 @@ def form(expression):
 
 
 def facts(repo):
+    undecodable = []
     sha = git(repo, "rev-parse", "HEAD").strip()
     origin = git(repo, "config", "--get", "remote.origin.url").strip()
     paths = git(repo, "ls-tree", "-r", "--name-only", sha).splitlines()
@@ -92,7 +108,7 @@ def facts(repo):
     out["spring_boot_versions_declared"] = sorted(boot)
     forms, examples, method_sec, request, props, entities = Counter(), {}, [], [], [], []
     for p in java:
-        text = git(repo, "show", f"{sha}:{p}")
+        text = git(repo, "show", f"{sha}:{p}", undecodable=undecodable)
         for n, line in enumerate(text.splitlines(), start=1):
             ref = f"{p}:{n}"
             if m := ANNOTATION.search(line):
@@ -106,7 +122,9 @@ def facts(repo):
             if ENTITY.search(line) and not line.strip().startswith(("import", "//", "*")):
                 entities.append(ref)
     for p in config:
-        for n, line in enumerate(git(repo, "show", f"{sha}:{p}").splitlines(), start=1):
+        for n, line in enumerate(
+            git(repo, "show", f"{sha}:{p}", undecodable=undecodable).splitlines(), start=1
+        ):
             if m := SECURITY_PROPERTY.match(line):
                 props.append(dict(ref=f"{p}:{n}", text=line.strip()[:160]))
     out["annotation_forms"] = dict(forms.most_common())
@@ -119,15 +137,17 @@ def facts(repo):
     out["entity_refs"] = entities
     log = ["log", "--no-merges", "--format=%H", sha]
     out["history"] = dict(
+        note="Candidate commits before any date window; human review decides which are benign.",
         non_merge_commits=len(git(repo, *log).split()),
-        commits_touching_main_java=len(
+        candidate_commits_touching_main_java=len(
             git(repo, *log, "--", "*/src/main/java/*.java", "src/main/java/*.java").split()
         ),
-        commits_whose_diff_matches_security_rule=len(
+        candidate_commits_in_security_stratum=len(
             git(repo, *log, "-G", HISTORY_RULE, "--", "*.java").split()
         ),
-        security_rule=HISTORY_RULE,
+        security_stratum_rule=HISTORY_RULE,
     )
+    out["undecodable_sources"] = undecodable
     return out
 
 

@@ -25,6 +25,7 @@
       "enum": [
         "POSITIVE",
         "NEGATIVE",
+        "AUTHENTICATED_WEAKENING",
         "OUT_OF_SCOPE",
         "INSUFFICIENT_CONTEXT"
       ]

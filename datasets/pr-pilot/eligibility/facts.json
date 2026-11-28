@@ -18,10 +18,11 @@
       "src/main/java/com/webapp/bankingportal/entity/User.java:21"
     ],
     "history": {
-      "commits_touching_main_java": 39,
-      "commits_whose_diff_matches_security_rule": 8,
+      "candidate_commits_in_security_stratum": 12,
+      "candidate_commits_touching_main_java": 39,
       "non_merge_commits": 68,
-      "security_rule": "@PreAuthorize|@PostAuthorize|@Secured|@RolesAllowed|permitAll|authorizeHttpRequests|authorizeRequests|SecurityFilterChain|HttpSecurity"
+      "note": "Candidate commits before any date window; human review decides which are benign.",
+      "security_stratum_rule": "@PreAuthorize|@PostAuthorize|@Secured|@RolesAllowed|permitAll|authorizeHttpRequests|authorizeRequests|SecurityFilterChain|HttpSecurity|@(Request|Get|Post|Put|Delete|Patch)Mapping|@(Rest)?Controller"
     },
     "licence_files": [
       {
@@ -59,7 +60,8 @@
     "security_properties": [],
     "spring_boot_versions_declared": [
       "3.3.1"
-    ]
+    ],
+    "undecodable_sources": []
   },
   "elunez_eladmin": {
     "annotation_form_examples": {
@@ -102,10 +104,11 @@
       "eladmin-tools/src/main/java/me/zhengjie/domain/S3Storage.java:34"
     ],
     "history": {
-      "commits_touching_main_java": 422,
-      "commits_whose_diff_matches_security_rule": 50,
+      "candidate_commits_in_security_stratum": 69,
+      "candidate_commits_touching_main_java": 422,
       "non_merge_commits": 569,
-      "security_rule": "@PreAuthorize|@PostAuthorize|@Secured|@RolesAllowed|permitAll|authorizeHttpRequests|authorizeRequests|SecurityFilterChain|HttpSecurity"
+      "note": "Candidate commits before any date window; human review decides which are benign.",
+      "security_stratum_rule": "@PreAuthorize|@PostAuthorize|@Secured|@RolesAllowed|permitAll|authorizeHttpRequests|authorizeRequests|SecurityFilterChain|HttpSecurity|@(Request|Get|Post|Put|Delete|Patch)Mapping|@(Rest)?Controller"
     },
     "licence_files": [
       {
@@ -197,7 +200,8 @@
       "2.7.18",
       "3.0.3",
       "3.17.1"
-    ]
+    ],
+    "undecodable_sources": []
   },
   "hb0730_boot-admin": {
     "annotation_form_examples": {
@@ -250,10 +254,11 @@
       "modules/sys-module/sys-biz/src/main/java/com/hb0730/sys/domain/entity/SysUserRole.java:20"
     ],
     "history": {
-      "commits_touching_main_java": 37,
-      "commits_whose_diff_matches_security_rule": 7,
+      "candidate_commits_in_security_stratum": 10,
+      "candidate_commits_touching_main_java": 37,
       "non_merge_commits": 42,
-      "security_rule": "@PreAuthorize|@PostAuthorize|@Secured|@RolesAllowed|permitAll|authorizeHttpRequests|authorizeRequests|SecurityFilterChain|HttpSecurity"
+      "note": "Candidate commits before any date window; human review decides which are benign.",
+      "security_stratum_rule": "@PreAuthorize|@PostAuthorize|@Secured|@RolesAllowed|permitAll|authorizeHttpRequests|authorizeRequests|SecurityFilterChain|HttpSecurity|@(Request|Get|Post|Put|Delete|Patch)Mapping|@(Rest)?Controller"
     },
     "licence_files": [
       {
@@ -347,7 +352,8 @@
     "security_properties": [],
     "spring_boot_versions_declared": [
       "3.2.5"
-    ]
+    ],
+    "undecodable_sources": []
   },
   "jhipster_jhipster-sample-app": {
     "annotation_form_examples": {
@@ -379,10 +385,11 @@
       "src/main/java/io/github/jhipster/sample/domain/User.java:24"
     ],
     "history": {
-      "commits_touching_main_java": 268,
-      "commits_whose_diff_matches_security_rule": 49,
+      "candidate_commits_in_security_stratum": 74,
+      "candidate_commits_touching_main_java": 268,
       "non_merge_commits": 449,
-      "security_rule": "@PreAuthorize|@PostAuthorize|@Secured|@RolesAllowed|permitAll|authorizeHttpRequests|authorizeRequests|SecurityFilterChain|HttpSecurity"
+      "note": "Candidate commits before any date window; human review decides which are benign.",
+      "security_stratum_rule": "@PreAuthorize|@PostAuthorize|@Secured|@RolesAllowed|permitAll|authorizeHttpRequests|authorizeRequests|SecurityFilterChain|HttpSecurity|@(Request|Get|Post|Put|Delete|Patch)Mapping|@(Rest)?Controller"
     },
     "licence_files": [
       {
@@ -475,9 +482,11 @@
     "request_level_rules_total": 18,
     "security_properties": [],
     "spring_boot_versions_declared": [
+      "${project.parent.version}",
       "0.1.0",
       "4.1.1"
-    ]
+    ],
+    "undecodable_sources": []
   },
   "murraco_spring-boot-jwt": {
     "annotation_form_examples": {
@@ -506,10 +515,11 @@
       "src/main/java/murraco/model/RefreshToken.java:20"
     ],
     "history": {
-      "commits_touching_main_java": 18,
-      "commits_whose_diff_matches_security_rule": 5,
+      "candidate_commits_in_security_stratum": 5,
+      "candidate_commits_touching_main_java": 18,
       "non_merge_commits": 61,
-      "security_rule": "@PreAuthorize|@PostAuthorize|@Secured|@RolesAllowed|permitAll|authorizeHttpRequests|authorizeRequests|SecurityFilterChain|HttpSecurity"
+      "note": "Candidate commits before any date window; human review decides which are benign.",
+      "security_stratum_rule": "@PreAuthorize|@PostAuthorize|@Secured|@RolesAllowed|permitAll|authorizeHttpRequests|authorizeRequests|SecurityFilterChain|HttpSecurity|@(Request|Get|Post|Put|Delete|Patch)Mapping|@(Rest)?Controller"
     },
     "licence_files": [
       {
@@ -551,7 +561,8 @@
     "security_properties": [],
     "spring_boot_versions_declared": [
       "3.5.13"
-    ]
+    ],
+    "undecodable_sources": []
   },
   "spring-petclinic_spring-petclinic-rest": {
     "annotation_form_examples": {
@@ -581,10 +592,11 @@
       "src/main/java/org/springframework/samples/petclinic/model/Visit.java:28"
     ],
     "history": {
-      "commits_touching_main_java": 277,
-      "commits_whose_diff_matches_security_rule": 20,
+      "candidate_commits_in_security_stratum": 58,
+      "candidate_commits_touching_main_java": 277,
       "non_merge_commits": 803,
-      "security_rule": "@PreAuthorize|@PostAuthorize|@Secured|@RolesAllowed|permitAll|authorizeHttpRequests|authorizeRequests|SecurityFilterChain|HttpSecurity"
+      "note": "Candidate commits before any date window; human review decides which are benign.",
+      "security_stratum_rule": "@PreAuthorize|@PostAuthorize|@Secured|@RolesAllowed|permitAll|authorizeHttpRequests|authorizeRequests|SecurityFilterChain|HttpSecurity|@(Request|Get|Post|Put|Delete|Patch)Mapping|@(Rest)?Controller"
     },
     "licence_files": [
       {
@@ -627,7 +639,8 @@
     ],
     "spring_boot_versions_declared": [
       "4.1.2"
-    ]
+    ],
+    "undecodable_sources": []
   },
   "sqshq_piggymetrics": {
     "annotation_form_examples": {
@@ -654,10 +667,11 @@
       "statistics-service/src/main/java/com/piggymetrics/statistics/domain/timeseries/DataPoint.java:15"
     ],
     "history": {
-      "commits_touching_main_java": 89,
-      "commits_whose_diff_matches_security_rule": 17,
+      "candidate_commits_in_security_stratum": 26,
+      "candidate_commits_touching_main_java": 89,
       "non_merge_commits": 258,
-      "security_rule": "@PreAuthorize|@PostAuthorize|@Secured|@RolesAllowed|permitAll|authorizeHttpRequests|authorizeRequests|SecurityFilterChain|HttpSecurity"
+      "note": "Candidate commits before any date window; human review decides which are benign.",
+      "security_stratum_rule": "@PreAuthorize|@PostAuthorize|@Secured|@RolesAllowed|permitAll|authorizeHttpRequests|authorizeRequests|SecurityFilterChain|HttpSecurity|@(Request|Get|Post|Put|Delete|Patch)Mapping|@(Rest)?Controller"
     },
     "licence_files": [
       {
@@ -723,6 +737,7 @@
     "security_properties": [],
     "spring_boot_versions_declared": [
       "2.0.3.RELEASE"
-    ]
+    ],
+    "undecodable_sources": []
   }
 }
