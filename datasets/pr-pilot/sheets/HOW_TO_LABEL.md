@@ -3,7 +3,10 @@
 Two sheets each, for Sanidhya and Vinayak. Work alone, and do not look at
 RiskGraph's results for these projects or discuss answers until both of you
 have finished. Full rules: `datasets/pr-pilot/LABELING_GUIDE.md` and
-`experiments/sensitivity-classifier/LABELING_GUIDE.md`.
+`experiments/sensitivity-classifier/LABELING_GUIDE.md` (version 1.1).
+
+Before starting, fill in your row in `LABELLER_EXPOSURE.md`. Do not open
+`experiments/sensitivity-classifier/EVALUATION_PLAN.md` until you have finished.
 
 ## Sheet 1 — code changes (`datasets/pr-pilot/sheets/pr-pilot-<you>.csv`, 40 rows)
 

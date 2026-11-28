@@ -1,6 +1,6 @@
 # Resource-sensitivity labelling guide
 
-Version 1.0 (draft, 2026-11-27). Confirm with the team before labelling
+Version 1.1 (draft, 2026-11-28). Confirm with the team before labelling
 starts; later changes need a new version and a CHANGELOG entry.
 
 ## Purpose
@@ -36,22 +36,9 @@ A blank row is not accepted.
 Mixed records follow the most sensitive field: `Owner` with `address` and
 `telephone` is `SENSITIVE` even though `Pet` next to it is `ORDINARY`.
 
-## Mapping to RiskGraph's five levels
-
-Fixed before any labelling so the comparison with the existing rules is fair:
-
-| RiskGraph level | Binary target |
-| --- | --- |
-| `LOW`, `MODERATE` | `ORDINARY` |
-| `MEDIUM`, `HIGH`, `CRITICAL` | `SENSITIVE` |
-
-This matches the graph engine, which treats `MEDIUM` and above as sensitive.
-Under this mapping the bundled rules label every repository-backed resource
-`SENSITIVE` (matches are HIGH/CRITICAL, the fallback is MEDIUM), so they act as
-an always-sensitive baseline. Results must therefore report sensitive-resource
-recall and ordinary-resource specificity separately. **Team to confirm this
-mapping before the first label.**
-
 ## CHANGELOG
 
 - 1.0: first draft.
+- 1.1: removed the RiskGraph level mapping and baseline description, which
+  told labellers what the existing rules predict; they now live in
+  `EVALUATION_PLAN.md`, which labellers do not read before labelling.
