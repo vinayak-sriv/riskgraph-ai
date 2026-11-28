@@ -31,6 +31,7 @@ KINDS = {
         record_schema=PILOT / "record.schema.json",
         label_schema=PILOT / "label.schema.json",
         context=lambda r: dict(
+            link=f"{r['repository'].removesuffix('.git')}/commit/{r['head_commit']}",
             repository=r["repository"],
             base_commit=r["base_commit"],
             head_commit=r["head_commit"],
@@ -47,7 +48,7 @@ KINDS = {
             class_name=r["class_name"],
             package=r["package"],
             fields="; ".join(f"{f['name']}: {f['type']}" for f in r["fields"]),
-            source=f"{r['repository']} @ {r['commit'][:12]} {r['source_path']}",
+            link=f"{r['repository'].removesuffix('.git')}/blob/{r['commit']}/{r['source_path']}",
         ),
         extra=[],
     ),

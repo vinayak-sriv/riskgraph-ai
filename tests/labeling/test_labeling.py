@@ -100,6 +100,7 @@ def test_round_trip_and_disagreements(tmp_path):
     assert errors == [] and quarantined == [] and len(labels) == 8
     summary, disagreements = labeling.agree(labels)
     assert summary["raw_agreement"] == 0.75
+    assert "https://github.com/example/app/blob/" + "a" * 40 + "/src/Owner.java" in a.read_text()
     assert [d["record_id"] for d in disagreements] == [ids[2]]
 
 
@@ -236,3 +237,19 @@ def test_conflicting_attestations_for_one_record_are_all_rejected(tmp_path):
     labels, quarantined, errors = labeling.collect([sheet], "2026-11-28", "1.0")
     assert labels == [] and quarantined == []
     assert any("more than once" in e for e in errors)
+
+
+def test_sample_split_assignment_is_seeded_and_by_group():
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools/labeling"))
+    from sample import FIELD, assign_splits
+
+    groups = ["a", "b", "c", "d", "e", "f", "g"]
+    first, second = assign_splits(groups, 20261128), assign_splits(groups, 20261128)
+    assert first == second and set(first) == set(groups)
+    assert sorted(first.values()).count("development") == 4
+    assert FIELD.match("    private String telephone;").groups() == ("String", "telephone")
+    assert FIELD.match('    @Column(name = "pin") private String pin;').groups() == (
+        "String",
+        "pin",
+    )
+    assert FIELD.match("    public String getTelephone() {") is None
