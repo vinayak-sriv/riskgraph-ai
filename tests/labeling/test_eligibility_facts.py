@@ -79,3 +79,53 @@ def test_security_stratum_counts_controller_mapping_changes(tmp_path):
     history = facts(repo)["history"]
     assert history["candidate_commits_touching_main_java"] == 3
     assert history["candidate_commits_in_security_stratum"] == 1
+
+
+def test_security_stratum_only_counts_matches_in_production_java(tmp_path):
+    from eligibility_facts import facts
+
+    main = "src/main/java/a/PetService.java"
+    test = "src/test/java/a/PetControllerTest.java"
+    repo = _repo(
+        tmp_path,
+        [
+            ("LICENSE", b"MIT License\n"),
+            (main, b"class PetService {}\n"),
+            # Test-only change mentioning a mapping annotation: not a candidate at all.
+            (test, b'@RestController class PetControllerTest { @GetMapping("/x") void t() {} }\n'),
+            # Production change without a match, plus a matching test line in the same commit.
+            (main, b"class PetService { int a; }\n"),
+        ],
+    )
+    # The last commit also touches the test file so both files change together.
+    import subprocess
+
+    (tmp_path / main).write_bytes(b"class PetService { int b; }\n")
+    (tmp_path / test).write_bytes(
+        b'@RestController class PetControllerTest { @PostMapping("/y") void t() {} }\n'
+    )
+    subprocess.run(
+        ["git", "-C", str(tmp_path), "commit", "-qam", "both"], check=True, capture_output=True
+    )
+    history = facts(repo)["history"]
+    assert history["candidate_commits_touching_main_java"] == 3
+    assert history["candidate_commits_in_security_stratum"] == 0
+
+
+def test_long_source_paths_are_read_by_blob_id(tmp_path):
+    from eligibility_facts import facts
+
+    deep = (
+        "src/main/java/"
+        + "/".join(["very_long_package_segment_name"] * 9)
+        + "/AdminController.java"
+    )
+    assert len(deep) > 260
+    repo = _repo(
+        tmp_path,
+        [
+            ("LICENSE", b"MIT License\n"),
+            (deep, b"class A {\n  @PreAuthorize(\"hasRole('ADMIN')\")\n  void a() {}\n}\n"),
+        ],
+    )
+    assert facts(repo)["annotation_forms"] == {"@PreAuthorize literal single role/authority": 1}

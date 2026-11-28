@@ -1,4 +1,4 @@
-# PR pilot eligibility (draft 0.2, revised 2026-11-28 after review)
+# PR pilot eligibility (draft 0.3, revised 2026-11-28 after review)
 
 Seven candidate repositories, pinned and inspected **before** any sample
 generation or RiskGraph scan. Source and history were read with `git show` and
@@ -39,7 +39,7 @@ changes.
 | Repository @ commit | Licence | Family group | Method security | Request-level default | Annotation forms (analyzer-simple) | Entities | Candidate commits touching main Java (security stratum) | Intended use |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | spring-petclinic/spring-petclinic-rest @ 3c1dadd3bcc6 | Apache-2.0 | spring-petclinic | Only when `petclinic.security.enable=true`; default `false` | authenticated when enabled, permitAll when disabled | 36 bean references (0) | 8 | 277 (58) | classifier, candidate changes, limit cases |
-| jhipster/jhipster-sample-app @ 6b000b5d23a3 | Apache-2.0 | jhipster-generated | Yes | `/api/**` authenticated, `/api/admin/**` ADMIN | 5 constant concatenation, 4 any-of (0) | 5 | 268 (74) | classifier, candidate changes, limit cases |
+| jhipster/jhipster-sample-app @ 6b000b5d23a3 | Apache-2.0 | jhipster-generated | Yes | `/api/**` authenticated, `/api/admin/**` ADMIN | 5 constant concatenation, 4 any-of (0) | 5 | 268 (72) | classifier, candidate changes, limit cases |
 | hb0730/boot-admin @ c429b634b05e | MIT | hb0730-boot-admin | Yes | authenticated; custom `@AnonymousAccess` URLs public | 25 single literal, 51 any-of (25) | 26 | 37 (10) | classifier, candidate changes, limit cases |
 | murraco/spring-boot-jwt @ 72b5b8a24db4 | MIT | murraco-spring-boot-jwt | Yes | listed auth paths public; else authenticated | 2 single literal, 1 combined (2) | 2 | 18 (5) | candidate changes, limit cases |
 | abhi9720/BankingPortal-API @ f9a0c4a47fc3 | MIT | abhi9720-bankingportal | Enabled, unused | `PUBLIC_URLS` constant public; else authenticated | none | 6 | 39 (12) | classifier, candidate changes |
@@ -49,8 +49,8 @@ changes.
 "Analyzer-simple" means a single literal `hasRole`/`hasAuthority`, the form
 `AnnotationAuthorizationExtractor.isSimple` accepts (lines 46–52). The security
 stratum follows `SELECTION.md`: diffs mentioning an authorization annotation,
-filter-chain configuration, or a controller mapping annotation. Counts are
-candidates before any date window; human review decides which changes are
+filter-chain configuration, or a controller mapping annotation. Only changed lines in production Java count;
+matches in test files do not. Counts are candidates before any date window; human review decides which changes are
 benign. Entity counts are pattern matches still needing deduplication and
 review.
 
@@ -58,7 +58,7 @@ review.
 
 | Use | Available |
 | --- | --- |
-| Candidate real changes | 1,150 commits touching main Java; 254 in the security stratum (before a date window) |
+| Candidate real changes | 1,150 commits touching main Java; 252 in the security stratum (before a date window) |
 | Supported anonymous-exposure positives | None identified; recall reported as unavailable unless one is found with endpoint evidence |
 | Authenticated access weakening | Possible in five repositories, endpoint by endpoint; outside the MVP anonymous-exposure evaluation |
 | Analysis-limit cases | Bean expressions, custom annotations, OAuth2 scopes, filter-chain rules, disabled-by-default security |

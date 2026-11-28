@@ -385,7 +385,7 @@
       "src/main/java/io/github/jhipster/sample/domain/User.java:24"
     ],
     "history": {
-      "candidate_commits_in_security_stratum": 74,
+      "candidate_commits_in_security_stratum": 72,
       "candidate_commits_touching_main_java": 268,
       "non_merge_commits": 449,
       "note": "Candidate commits before any date window; human review decides which are benign.",

@@ -13,8 +13,12 @@ record, so the tool cannot influence which changes get labelled.
 3. **Sampling mined commits.** From each repository, list non-merge commits in
    a fixed date window that change `.java` files under `src/main`. Draw two
    strata with the recorded seed:
-   - security-relevant: the diff text mentions an authorization annotation,
-     `SecurityFilterChain`/`HttpSecurity`, or a controller mapping annotation;
+   - security-relevant: a changed line in production Java (`src/main/java`)
+     mentions an authorization annotation, filter-chain configuration
+     (`SecurityFilterChain`, `HttpSecurity`, `permitAll`, `authorizeRequests`,
+     `authorizeHttpRequests`) or a controller mapping annotation. Matches only
+     in test files do not count. The exact rule is `HISTORY_RULE` in
+     `tools/labeling/eligibility_facts.py`;
    - other: everything else.
    Security-relevant commits are oversampled so benign changes include more
    than formatting. Strata sizes are recorded; results are reported per

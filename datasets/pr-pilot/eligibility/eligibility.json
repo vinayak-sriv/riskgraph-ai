@@ -107,7 +107,7 @@
       },
       "entity_declarations": 5,
       "history": {
-        "candidate_commits_in_security_stratum": 74,
+        "candidate_commits_in_security_stratum": 72,
         "candidate_commits_touching_main_java": 268,
         "non_merge_commits": 449,
         "note": "Candidate commits before any date window; human review decides which are benign."
@@ -372,5 +372,6 @@
     }
   ],
   "revised_at": "2026-11-28",
-  "positive_summary": "No repository offers a supported anonymous-exposure positive. Pilot recall for supported positives is reported as unavailable unless one is found with endpoint-specific evidence. Authenticated access weakening is kept separate from harmless changes and outside the anonymous-exposure MVP evaluation."
+  "positive_summary": "No repository offers a supported anonymous-exposure positive. Pilot recall for supported positives is reported as unavailable unless one is found with endpoint-specific evidence. Authenticated access weakening is kept separate from harmless changes and outside the anonymous-exposure MVP evaluation.",
+  "security_stratum_definition": "A non-merge commit counts only if a changed line in production Java (src/main/java) matches the rule; matches in test files never count, so the stratum is a subset of the candidate commits."
 }

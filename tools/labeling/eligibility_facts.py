@@ -25,6 +25,7 @@ ENTITY = re.compile(r"@(Entity|Document|TableName)\b")
 BOOT = re.compile(
     r"spring-boot[\w-]*(?:</artifactId>\s*<version>|:|['\"]\s*version\s*['\"])\s*([0-9][\w.-]*)"
 )
+MAIN_JAVA = ("*/src/main/java/*.java", "src/main/java/*.java")
 HISTORY_RULE = (
     r"@PreAuthorize|@PostAuthorize|@Secured|@RolesAllowed|"
     r"permitAll|authorizeHttpRequests|authorizeRequests|SecurityFilterChain|HttpSecurity|"
@@ -73,7 +74,23 @@ def facts(repo):
     undecodable = []
     sha = git(repo, "rev-parse", "HEAD").strip()
     origin = git(repo, "config", "--get", "remote.origin.url").strip()
-    paths = git(repo, "ls-tree", "-r", "--name-only", sha).splitlines()
+    # Blob ids from one tree listing; files are then read by id, never by
+    # "<sha>:<path>", which fails for long paths on Windows ("Filename too long").
+    blobs = {}
+    for entry in git(repo, "ls-tree", "-r", "-z", sha).split("\0"):
+        if entry:
+            meta, path = entry.split("\t", 1)
+            if meta.split()[1] == "blob":
+                blobs[path] = meta.split()[2]
+    paths = sorted(blobs)
+
+    def read(path, lossy=None):
+        seen = []
+        text = git(repo, "cat-file", "blob", blobs[path], undecodable=seen)
+        if seen and lossy is not None:
+            lossy.append(path)
+        return text
+
     out = dict(
         repository=origin,
         commit=sha,
@@ -87,8 +104,8 @@ def facts(repo):
     out["licence_files"] = [
         dict(
             path=p,
-            sha256=hashlib.sha256(git(repo, "show", f"{sha}:{p}").encode()).hexdigest(),
-            first_line=git(repo, "show", f"{sha}:{p}").strip().splitlines()[0][:80],
+            sha256=hashlib.sha256(read(p).encode()).hexdigest(),
+            first_line=read(p).strip().splitlines()[0][:80],
         )
         for p in licences
     ]
@@ -102,13 +119,13 @@ def facts(repo):
     out["counts"] = dict(main_java_files=len(java), build_files=len(builds))
     boot = set()
     for p in builds:
-        text = git(repo, "show", f"{sha}:{p}")
+        text = read(p)
         boot.update(BOOT.findall(text))
         boot.update(re.findall(r"<spring-boot\.version>([^<]+)<", text))
     out["spring_boot_versions_declared"] = sorted(boot)
     forms, examples, method_sec, request, props, entities = Counter(), {}, [], [], [], []
     for p in java:
-        text = git(repo, "show", f"{sha}:{p}", undecodable=undecodable)
+        text = read(p, undecodable)
         for n, line in enumerate(text.splitlines(), start=1):
             ref = f"{p}:{n}"
             if m := ANNOTATION.search(line):
@@ -122,9 +139,7 @@ def facts(repo):
             if ENTITY.search(line) and not line.strip().startswith(("import", "//", "*")):
                 entities.append(ref)
     for p in config:
-        for n, line in enumerate(
-            git(repo, "show", f"{sha}:{p}", undecodable=undecodable).splitlines(), start=1
-        ):
+        for n, line in enumerate(read(p, undecodable).splitlines(), start=1):
             if m := SECURITY_PROPERTY.match(line):
                 props.append(dict(ref=f"{p}:{n}", text=line.strip()[:160]))
     out["annotation_forms"] = dict(forms.most_common())
@@ -139,11 +154,11 @@ def facts(repo):
     out["history"] = dict(
         note="Candidate commits before any date window; human review decides which are benign.",
         non_merge_commits=len(git(repo, *log).split()),
-        candidate_commits_touching_main_java=len(
-            git(repo, *log, "--", "*/src/main/java/*.java", "src/main/java/*.java").split()
-        ),
+        candidate_commits_touching_main_java=len(git(repo, *log, "--", *MAIN_JAVA).split()),
+        # The rule must match a changed line in production Java itself, so the
+        # stratum is a subset of the candidates; test-only matches never count.
         candidate_commits_in_security_stratum=len(
-            git(repo, *log, "-G", HISTORY_RULE, "--", "*.java").split()
+            git(repo, *log, "-G", HISTORY_RULE, "--", *MAIN_JAVA).split()
         ),
         security_stratum_rule=HISTORY_RULE,
     )
