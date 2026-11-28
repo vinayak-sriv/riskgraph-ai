@@ -19,13 +19,17 @@ def test_annotation_forms_match_the_analyzer_boundary():
     assert form("\"hasRole('A') or hasRole('B')\"") == "combined expression"
 
 
-def _repo(tmp_path, files):
+def _repo(tmp_path, files, long_paths=False):
     import subprocess
 
     def run(*args):
         subprocess.run(["git", "-C", str(tmp_path), *args], check=True, capture_output=True)
 
     run("init", "-q")
+    if long_paths:
+        # Windows Git needs this only to create the fixture; it is removed
+        # again below so the generator itself is tested without it.
+        run("config", "core.longpaths", "true")
     run("config", "user.name", "t")
     run("config", "user.email", "t@example.com")
     for i, (path, data) in enumerate(files):
@@ -35,6 +39,8 @@ def _repo(tmp_path, files):
         run("add", ".")
         run("commit", "-q", "-m", f"c{i}")
     run("remote", "add", "origin", "https://github.com/example/app.git")
+    if long_paths:
+        run("config", "--unset", "core.longpaths")
     return tmp_path
 
 
@@ -127,5 +133,13 @@ def test_long_source_paths_are_read_by_blob_id(tmp_path):
             ("LICENSE", b"MIT License\n"),
             (deep, b"class A {\n  @PreAuthorize(\"hasRole('ADMIN')\")\n  void a() {}\n}\n"),
         ],
+        long_paths=True,
     )
+    import subprocess
+
+    unset = subprocess.run(
+        ["git", "-C", str(repo), "config", "--local", "--get", "core.longpaths"],
+        capture_output=True,
+    )
+    assert unset.returncode != 0, "fixture must not leave core.longpaths set for the generator"
     assert facts(repo)["annotation_forms"] == {"@PreAuthorize literal single role/authority": 1}
