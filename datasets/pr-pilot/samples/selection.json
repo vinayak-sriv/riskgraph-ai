@@ -1,0 +1,109 @@
+{
+  "created_at": "2026-11-28",
+  "experiment": "pr-pilot",
+  "parameters": {
+    "date_window": {
+      "from": "2015-01-01",
+      "to": "2026-11-25"
+    },
+    "strata": [
+      {
+        "name": "abhi9720_BankingPortal-API:security",
+        "population": 11,
+        "rule": "@PreAuthorize|@PostAuthorize|@Secured|@RolesAllowed|permitAll|authorizeHttpRequests|authorizeRequests|SecurityFilterChain|HttpSecurity|@(Request|Get|Post|Put|Delete|Patch)Mapping|@(Rest)?Controller",
+        "sampled": 3
+      },
+      {
+        "name": "abhi9720_BankingPortal-API:other",
+        "population": 27,
+        "rule": "not security",
+        "sampled": 2
+      },
+      {
+        "name": "elunez_eladmin:security",
+        "population": 68,
+        "rule": "@PreAuthorize|@PostAuthorize|@Secured|@RolesAllowed|permitAll|authorizeHttpRequests|authorizeRequests|SecurityFilterChain|HttpSecurity|@(Request|Get|Post|Put|Delete|Patch)Mapping|@(Rest)?Controller",
+        "sampled": 3
+      },
+      {
+        "name": "elunez_eladmin:other",
+        "population": 353,
+        "rule": "not security",
+        "sampled": 2
+      },
+      {
+        "name": "hb0730_boot-admin:security",
+        "population": 9,
+        "rule": "@PreAuthorize|@PostAuthorize|@Secured|@RolesAllowed|permitAll|authorizeHttpRequests|authorizeRequests|SecurityFilterChain|HttpSecurity|@(Request|Get|Post|Put|Delete|Patch)Mapping|@(Rest)?Controller",
+        "sampled": 3
+      },
+      {
+        "name": "hb0730_boot-admin:other",
+        "population": 27,
+        "rule": "not security",
+        "sampled": 2
+      },
+      {
+        "name": "jhipster_jhipster-sample-app:security",
+        "population": 49,
+        "rule": "@PreAuthorize|@PostAuthorize|@Secured|@RolesAllowed|permitAll|authorizeHttpRequests|authorizeRequests|SecurityFilterChain|HttpSecurity|@(Request|Get|Post|Put|Delete|Patch)Mapping|@(Rest)?Controller",
+        "sampled": 4
+      },
+      {
+        "name": "jhipster_jhipster-sample-app:other",
+        "population": 155,
+        "rule": "not security",
+        "sampled": 3
+      },
+      {
+        "name": "murraco_spring-boot-jwt:security",
+        "population": 5,
+        "rule": "@PreAuthorize|@PostAuthorize|@Secured|@RolesAllowed|permitAll|authorizeHttpRequests|authorizeRequests|SecurityFilterChain|HttpSecurity|@(Request|Get|Post|Put|Delete|Patch)Mapping|@(Rest)?Controller",
+        "sampled": 3
+      },
+      {
+        "name": "murraco_spring-boot-jwt:other",
+        "population": 13,
+        "rule": "not security",
+        "sampled": 2
+      },
+      {
+        "name": "spring-petclinic_spring-petclinic-rest:security",
+        "population": 40,
+        "rule": "@PreAuthorize|@PostAuthorize|@Secured|@RolesAllowed|permitAll|authorizeHttpRequests|authorizeRequests|SecurityFilterChain|HttpSecurity|@(Request|Get|Post|Put|Delete|Patch)Mapping|@(Rest)?Controller",
+        "sampled": 4
+      },
+      {
+        "name": "spring-petclinic_spring-petclinic-rest:other",
+        "population": 153,
+        "rule": "not security",
+        "sampled": 3
+      },
+      {
+        "name": "sqshq_piggymetrics:security",
+        "population": 25,
+        "rule": "@PreAuthorize|@PostAuthorize|@Secured|@RolesAllowed|permitAll|authorizeHttpRequests|authorizeRequests|SecurityFilterChain|HttpSecurity|@(Request|Get|Post|Put|Delete|Patch)Mapping|@(Rest)?Controller",
+        "sampled": 4
+      },
+      {
+        "name": "sqshq_piggymetrics:other",
+        "population": 63,
+        "rule": "not security",
+        "sampled": 2
+      }
+    ]
+  },
+  "protocol_version": "pr-pilot-selection-v1",
+  "records_sha256": "cb435e8ab12a5480eb78b53ebbd868cfc0e9fb1890852957f088aa47037747dd",
+  "repository_groups": {
+    "abhi9720-bankingportal": "final",
+    "elunez-eladmin": "development",
+    "hb0730-boot-admin": "development",
+    "jhipster-generated": "final",
+    "murraco-spring-boot-jwt": "development",
+    "spring-petclinic": "final",
+    "sqshq-piggymetrics": "development"
+  },
+  "schema_version": "1.0.0",
+  "seed": 20261128
+}

@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PR pilot label",
+  "description": "One labeller's independent judgement of one record. Originals are never overwritten.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_id",
+    "labeller",
+    "label",
+    "labelled_at",
+    "saw_tool_output",
+    "guide_version"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string",
+      "pattern": "^pp-[0-9a-f]{16}$"
+    },
+    "labeller": {
+      "type": "string",
+      "minLength": 1
+    },
+    "label": {
+      "enum": [
+        "POSITIVE",
+        "NEGATIVE",
+        "AUTHENTICATED_WEAKENING",
+        "OUT_OF_SCOPE",
+        "INSUFFICIENT_CONTEXT"
+      ]
+    },
+    "method_security_active": {
+      "enum": [
+        "YES",
+        "NO",
+        "UNKNOWN",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "evidence_level": {
+      "enum": [
+        "SOURCE_REVIEWED",
+        "BUILD_VERIFIED",
+        "RUNTIME_CONFIRMED"
+      ],
+      "description": "Mutations only: the highest level this labeller personally checked."
+    },
+    "notes": {
+      "type": "string"
+    },
+    "labelled_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "saw_tool_output": {
+      "const": false
+    },
+    "guide_version": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}
