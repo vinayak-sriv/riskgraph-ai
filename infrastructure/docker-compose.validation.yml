@@ -2,7 +2,10 @@
 # host Docker socket is deliberately not mounted into an application container.
 services:
   validation-docker:
-    image: docker:29.8.0-dind@sha256:5efed980cba3fc126cf54e21a5a6ff8849d05b6e0623d6e7612f48e9cd6cd17e
+    image: riskgraph-validation-docker:local
+    build:
+      context: ..
+      dockerfile: infrastructure/docker/Dockerfile.dind
     privileged: true
     # The dind entrypoint bakes the container's own hostname into the
     # auto-generated server cert's SAN list; without this it defaults to the
@@ -33,7 +36,12 @@ services:
     pids_limit: 256
 
   validation-image-loader:
-    image: docker:29.8.0-cli@sha256:eccaacfeed644c7de222ff047483568cb988dde95476fbaaf10ea2d04921bb66
+    image: riskgraph-docker-cli:local
+    build:
+      context: ..
+      dockerfile: infrastructure/docker/Dockerfile.cli
+    # The TLS client certificate volume is initialized by the rootful daemon.
+    user: "0:0"
     depends_on:
       validation-docker:
         condition: service_healthy

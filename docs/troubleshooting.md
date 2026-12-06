@@ -34,6 +34,11 @@ Ollama DEGRADED: `OLLAMA_BASE_URL` must point to the actual instance; run
 `curl http://localhost:11434/api/tags` for the default. Set `OLLAMA_MODEL` to an
 installed model. In Docker use `host.docker.internal` for the Windows host.
 No hosted API key is required. AI failure does not change deterministic risk.
+With the Compose Ollama overlay, the AI service uses `http://ollama:11434`.
+After restoring the model connection, run **New analysis** with the same repository
+and commit pair again: degraded AI explanations are retried, while successful
+explanations and existing Docker validation evidence are preserved. Opening a saved
+scan only displays its recorded result; it does not retry inference.
 
 Docker `dockerInference` startup error: this is an independently reported Windows
 AF_UNIX runtime-socket failure. See [Docker issue 460](https://github.com/docker/desktop-feedback/issues/460).

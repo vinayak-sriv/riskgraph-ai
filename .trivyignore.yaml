@@ -6,3 +6,10 @@ misconfigurations:
       The official PostgreSQL entrypoint must start as root to initialize fresh volume
       ownership, then immediately drops to the postgres user through the rebuilt gosu
       binary.
+  - id: AVD-DS-0002
+    paths:
+      - infrastructure/docker/Dockerfile.dind
+    statement: >-
+      The isolated Docker-in-Docker entrypoint requires root to initialize its own
+      daemon and certificate volumes. Application containers receive no host Docker
+      socket.

@@ -2,6 +2,7 @@ from dataclasses import dataclass
 
 from .graph_engine import endpoint_node_id, resource_node_id
 from .models import (
+    SCORING_IMPLEMENTATION_VERSION,
     Category,
     ComponentScore,
     EndpointIr,
@@ -35,9 +36,6 @@ class RawScores:
     exploitability: int
 
 
-RiskCandidate = tuple[str, str, RawScores, RawScores]
-
-
 def score_risk(
     before: list[EndpointIr],
     after: list[EndpointIr],
@@ -58,21 +56,12 @@ def score_risk(
             key = (endpoint_node_id(endpoint), resource_node_id(endpoint.resource))
             after_by_route_resource.setdefault(key, []).append(endpoint)
 
-        candidates: list[RiskCandidate] = []
         for route_id, resource_id in sorted(affected_routes):
             current = after_by_route_resource.get((route_id, resource_id), [])
             previous = before_by_route_resource.get((route_id, resource_id), [])
             route_removal = {route_id} if route_id in removed_auth else set()
             before_state = _state_scores(previous, _has_public_sensitive_endpoint(previous))
             after_state = _state_scores(current, True, route_removal)
-            candidates.append(
-                (
-                    route_id,
-                    resource_id,
-                    before_state,
-                    after_state,
-                )
-            )
             risk_before = _weighted_total(before_state)
             risk_after = _weighted_total(after_state)
             evidence = []
@@ -100,17 +89,12 @@ def score_risk(
                     policy_version=POLICY.version,
                 )
             )
-        _, _, _, after_scores = max(candidates, key=_candidate_rank)
-        # risk_before/risk_after are repository-wide by definition; the winning
-        # route's own before-state stays in finding_results[].risk_before.
-        before_scores = _highest_state(before)
-        risk_before = _weighted_total(before_scores)
-        risk_after = _weighted_total(after_scores)
-    else:
-        before_scores = _highest_state(before)
-        after_scores = _highest_state(after, removed_auth)
-        risk_before = _weighted_total(before_scores)
-        risk_after = _weighted_total(after_scores)
+    # Both summaries describe the supplied surface, which may be a changed subset
+    # of the repository. Finding scores remain paired by route/resource below.
+    before_scores = _highest_state(before)
+    after_scores = _highest_state(after, removed_auth)
+    risk_before = _weighted_total(before_scores)
+    risk_after = _weighted_total(after_scores)
     return RiskResult(
         risk_before=risk_before,
         risk_after=risk_after,
@@ -120,6 +104,7 @@ def score_risk(
         components=_components(after_scores),
         components_before=_components(before_scores),
         policy_version=POLICY.version,
+        scoring_version=SCORING_IMPLEMENTATION_VERSION,
         evidence=_evidence(before, after, graph_delta, removed_auth),
         policy=_policy_metadata(),
         finding_results=finding_results,
@@ -130,15 +115,24 @@ def decide(risk: RiskResult, graph_delta: GraphDelta, insufficient: bool = False
     # Incomplete evidence is an escalation floor, never a ceiling: it can lift
     # ALLOW to REVIEW but must not soften a BLOCK, or an unrelated unresolved
     # authorization delta would be enough to unblock an exposed endpoint.
-    if graph_delta.new_paths and risk.risk_after >= POLICY.block_after:
+    states = _decision_states(risk, graph_delta)
+    if graph_delta.new_paths and any(state.risk_after >= POLICY.block_after for state in states):
         return "BLOCK"
     if (
-        risk.risk_after >= POLICY.review_after
-        or risk.risk_delta >= POLICY.review_delta
+        any(state.risk_after >= POLICY.review_after for state in states)
+        or any(state.risk_delta >= POLICY.review_delta for state in states)
         or insufficient
     ):
         return "REVIEW"
     return "ALLOW"
+
+
+def _decision_states(
+    risk: RiskResult, delta: GraphDelta
+) -> list[FindingRiskResult] | list[RiskResult]:
+    # An existing unrelated exposure can change the surface summary, but cannot
+    # promote a newly affected finding to BLOCK or suppress its own risk delta.
+    return risk.finding_results if delta.new_paths and risk.finding_results else [risk]
 
 
 def reason_codes(
@@ -152,9 +146,10 @@ def reason_codes(
         reasons.append("NEW_ANONYMOUS_SENSITIVE_PATH")
     if delta.removed_paths:
         reasons.append("ANONYMOUS_SENSITIVE_PATH_REMOVED")
-    if risk.risk_after >= POLICY.review_after:
+    states = _decision_states(risk, delta)
+    if any(state.risk_after >= POLICY.review_after for state in states):
         reasons.append("RISK_AFTER_REVIEW_THRESHOLD")
-    if risk.risk_delta >= POLICY.review_delta:
+    if any(state.risk_delta >= POLICY.review_delta for state in states):
         reasons.append("RISK_DELTA_REVIEW_THRESHOLD")
     if unresolved_authorization_delta:
         reasons.append("UNRESOLVED_AUTHORIZATION_DELTA")
@@ -253,18 +248,6 @@ def _has_public_sensitive_endpoint(endpoints: list[EndpointIr]) -> bool:
 def _weighted_total(scores: RawScores) -> int:
     total: float = sum(getattr(scores, name) * weight for name, weight in WEIGHTS.items())
     return round(total)
-
-
-def _candidate_rank(candidate: RiskCandidate) -> tuple[int, int, str, str]:
-    """Rank affected route/resource states without ordering domain objects.
-
-    Post-change impact is primary. An equal impact selects the largest increase;
-    stable route/resource identities are deterministic final tie breakers.
-    """
-    route_id, resource_id, before_scores, after_scores = candidate
-    risk_before = _weighted_total(before_scores)
-    risk_after = _weighted_total(after_scores)
-    return risk_after, risk_after - risk_before, route_id, resource_id
 
 
 def _components(scores: RawScores) -> RiskComponents:

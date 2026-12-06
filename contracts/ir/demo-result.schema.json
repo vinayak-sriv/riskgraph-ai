@@ -469,6 +469,18 @@
           "title": "Policy Version",
           "type": "string"
         },
+        "scoring_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Scoring Version"
+        },
         "policy": {
           "$ref": "#/$defs/RiskPolicyMetadata"
         },

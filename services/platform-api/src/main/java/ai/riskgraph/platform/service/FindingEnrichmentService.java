@@ -226,7 +226,10 @@ public class FindingEnrichmentService {
         for (JsonNode value : result.path("findings")) {
             ObjectNode finding = (ObjectNode) value;
             JsonNode old = previousFindings.get(finding.path("finding_id").asString());
-            if (old != null && old.has("ai")) {
+            // A transient provider failure must be retried on the next analysis.
+            // This also prevents the final store merge from replacing a recovered
+            // explanation with the previously persisted degraded result.
+            if (old != null && old.at("/ai/status").asString().equals("AVAILABLE")) {
                 finding.set("ai", old.path("ai").deepCopy());
             }
             if (old != null && old.has("validation")) {

@@ -20,7 +20,7 @@ def test_postgres_image_preserves_entrypoint_privilege_drop_for_fresh_volumes():
     assert "\n    user:" not in postgres_service
 
 
-def test_postgres_root_bootstrap_has_one_path_scoped_trivy_exception():
+def test_root_bootstrap_exceptions_are_limited_to_postgres_and_isolated_dind():
     ignore = yaml.safe_load((ROOT / ".trivyignore.yaml").read_text(encoding="utf-8"))
     workflow = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
 
@@ -34,7 +34,16 @@ def test_postgres_root_bootstrap_has_one_path_scoped_trivy_exception():
                     "fresh volume ownership, then immediately drops to the postgres user "
                     "through the rebuilt gosu binary."
                 ),
-            }
+            },
+            {
+                "id": "AVD-DS-0002",
+                "paths": ["infrastructure/docker/Dockerfile.dind"],
+                "statement": (
+                    "The isolated Docker-in-Docker entrypoint requires root to initialize "
+                    "its own daemon and certificate volumes. Application containers receive "
+                    "no host Docker socket."
+                ),
+            },
         ]
     }
     assert "--ignorefile .trivyignore.yaml" in workflow

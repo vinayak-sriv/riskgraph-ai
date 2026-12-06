@@ -1,0 +1,611 @@
+{
+  "scope": "100 provisional authored synthetic records; development evidence, not external vulnerability accuracy",
+  "policy_version": "1.0.0",
+  "scoring_version": "1.1.0",
+  "ir_only": {
+    "count": 100,
+    "graph_metrics_scope": "Legacy top-level binary metrics measure graph paths, not decisions",
+    "TP": 30,
+    "FP": 0,
+    "TN": 70,
+    "FN": 0,
+    "graph_path_exact_match": 1,
+    "verdict_accuracy": 1,
+    "decision_metrics": {
+      "schema_version": "1.0.0",
+      "label_source": "Explicit scenario or reviewer labels; never predicted verdicts",
+      "rate_scope": "Completed BENIGN/POSITIVE cases; exclusions and denominators are explicit",
+      "total_count": 100,
+      "completed_count": 100,
+      "failure_count": 0,
+      "unsupported_count": 0,
+      "unlabeled_count": 0,
+      "labeled_decision_coverage": {
+        "count": 80,
+        "denominator": 80,
+        "rate": 1.0
+      },
+      "outcomes_by_label": {
+        "BENIGN": {
+          "ALLOW": 48,
+          "REVIEW": 2,
+          "BLOCK": 0,
+          "FAILED": 0,
+          "UNSUPPORTED": 0
+        },
+        "POSITIVE": {
+          "ALLOW": 0,
+          "REVIEW": 10,
+          "BLOCK": 20,
+          "FAILED": 0,
+          "UNSUPPORTED": 0
+        },
+        "AMBIGUOUS": {
+          "ALLOW": 0,
+          "REVIEW": 10,
+          "BLOCK": 0,
+          "FAILED": 0,
+          "UNSUPPORTED": 0
+        },
+        "MALFORMED": {
+          "ALLOW": 0,
+          "REVIEW": 10,
+          "BLOCK": 0,
+          "FAILED": 0,
+          "UNSUPPORTED": 0
+        },
+        "UNLABELED": {
+          "ALLOW": 0,
+          "REVIEW": 0,
+          "BLOCK": 0,
+          "FAILED": 0,
+          "UNSUPPORTED": 0
+        }
+      },
+      "wrong_block_on_benign": {
+        "count": 0,
+        "denominator": 50,
+        "rate": 0.0
+      },
+      "review_on_benign": {
+        "count": 2,
+        "denominator": 50,
+        "rate": 0.04
+      },
+      "review_or_block_on_benign": {
+        "count": 2,
+        "denominator": 50,
+        "rate": 0.04
+      },
+      "missed_positive_allow": {
+        "count": 0,
+        "denominator": 30,
+        "rate": 0.0
+      },
+      "positive_block_recall": {
+        "count": 20,
+        "denominator": 30,
+        "rate": 0.6666666666666666
+      },
+      "positive_review_or_block_recall": {
+        "count": 30,
+        "denominator": 30,
+        "rate": 1.0
+      },
+      "uncertain_input_allow": {
+        "count": 0,
+        "denominator": 20,
+        "rate": 0.0
+      },
+      "block_metrics": {
+        "TP": 20,
+        "FP": 0,
+        "TN": 50,
+        "FN": 10,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "F1": 0.8,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.3333333333333333
+      },
+      "review_or_block_metrics": {
+        "TP": 30,
+        "FP": 2,
+        "TN": 48,
+        "FN": 0,
+        "precision": 0.9375,
+        "recall": 1.0,
+        "F1": 0.967741935483871,
+        "false_positive_rate": 0.04,
+        "false_negative_rate": 0.0
+      },
+      "attention_cases": [
+        {
+          "case_id": "rg-bfe625ce1bc55149a390",
+          "label": "BENIGN",
+          "verdict": "REVIEW",
+          "status": "COMPLETED",
+          "issue": "REVIEW_ON_BENIGN",
+          "reason_codes": [
+            "RISK_DELTA_REVIEW_THRESHOLD"
+          ]
+        },
+        {
+          "case_id": "rg-dddba64cd26c5edd3756",
+          "label": "BENIGN",
+          "verdict": "REVIEW",
+          "status": "COMPLETED",
+          "issue": "REVIEW_ON_BENIGN",
+          "reason_codes": [
+            "RISK_DELTA_REVIEW_THRESHOLD"
+          ]
+        }
+      ]
+    },
+    "evaluation_provenance": {
+      "project_head": "e5c195007e87d05e033168c74a942d27370413cf",
+      "working_tree_dirty": true,
+      "identity_note": "A dirty tree requires these file hashes; HEAD alone does not identify evaluated code",
+      "python_version": "3.12.10",
+      "dependencies": {
+        "pydantic": "2.13.5",
+        "networkx": "3.6.1",
+        "jsonschema": "4.26.0"
+      },
+      "files_sha256": {
+        "datasets/risk-corpus/tools/corpus.py": "7788f6fd0ce06c1522c5a351de11ffc0455e110294c281c91547fe3e29f78b07",
+        "datasets/risk-corpus/manifest.json": "0db0e69a77ad49ceb1a3c64ec19091c4ba66a4163f0683e07b86e385d7e050f5",
+        "tools/evaluation/decision_metrics.py": "21db97e652fa0676aa73bd7958109f29d68e878f2f739e868283a95a2d7f031e",
+        "tools/evaluation/source_corpus.py": "02a8b20490af02a291bb6206bd98b198a9684e97b622acc7b098bb5988e534bb",
+        "tools/evaluation/provenance.py": "d879754768b681e49cab46b4cc77a0a0032a437efe69f02818b27874deed1a3f",
+        "services/graph-risk-service/app/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "services/graph-risk-service/app/authorization_policy.py": "70bb0b77f55f18309216aa7313e7a2a1a8104741a8d890c831a278af1ff84237",
+        "services/graph-risk-service/app/graph_engine.py": "950ffe059b16ad79c7b769ce231f06966c21e997e30060ffc12d26946efa45c8",
+        "services/graph-risk-service/app/main.py": "a51b6de5ea797cca7d407c61c45871e557f360dca0bb3196b4f1b177b980b6fb",
+        "services/graph-risk-service/app/models.py": "cedb8e7d0cf0fc899f270258ea931276687ba6b6b47cf9fb1bd8c698a6334dd8",
+        "services/graph-risk-service/app/policy.py": "b17227b9cd8a680f624090d837de8a3e950a6fe43c314589551ad78a33dbc6f4",
+        "services/graph-risk-service/app/risk_engine.py": "2b75be9f17fd2afe72f87ad06527744d48da4bda35351af860a2bba1ddc6a64a",
+        "services/graph-risk-service/app/service_auth.py": "7cd2d542425a7b18ed5a83c9c69a52ffa254aeb93fceb37d5f2c6fb5335284e1",
+        "services/graph-risk-service/app/policy-v1.yml": "d50e59fd2fd94ab23b23787c8538fc68783ceaf91e559c7ab93629e826f230fc"
+      }
+    }
+  },
+  "source_to_verdict": {
+    "count": 100,
+    "decision_metrics": {
+      "schema_version": "1.0.0",
+      "label_source": "Explicit scenario or reviewer labels; never predicted verdicts",
+      "rate_scope": "Completed BENIGN/POSITIVE cases; exclusions and denominators are explicit",
+      "total_count": 100,
+      "completed_count": 100,
+      "failure_count": 0,
+      "unsupported_count": 0,
+      "unlabeled_count": 0,
+      "labeled_decision_coverage": {
+        "count": 80,
+        "denominator": 80,
+        "rate": 1.0
+      },
+      "outcomes_by_label": {
+        "BENIGN": {
+          "ALLOW": 28,
+          "REVIEW": 22,
+          "BLOCK": 0,
+          "FAILED": 0,
+          "UNSUPPORTED": 0
+        },
+        "POSITIVE": {
+          "ALLOW": 0,
+          "REVIEW": 10,
+          "BLOCK": 20,
+          "FAILED": 0,
+          "UNSUPPORTED": 0
+        },
+        "AMBIGUOUS": {
+          "ALLOW": 0,
+          "REVIEW": 10,
+          "BLOCK": 0,
+          "FAILED": 0,
+          "UNSUPPORTED": 0
+        },
+        "MALFORMED": {
+          "ALLOW": 0,
+          "REVIEW": 10,
+          "BLOCK": 0,
+          "FAILED": 0,
+          "UNSUPPORTED": 0
+        },
+        "UNLABELED": {
+          "ALLOW": 0,
+          "REVIEW": 0,
+          "BLOCK": 0,
+          "FAILED": 0,
+          "UNSUPPORTED": 0
+        }
+      },
+      "wrong_block_on_benign": {
+        "count": 0,
+        "denominator": 50,
+        "rate": 0.0
+      },
+      "review_on_benign": {
+        "count": 22,
+        "denominator": 50,
+        "rate": 0.44
+      },
+      "review_or_block_on_benign": {
+        "count": 22,
+        "denominator": 50,
+        "rate": 0.44
+      },
+      "missed_positive_allow": {
+        "count": 0,
+        "denominator": 30,
+        "rate": 0.0
+      },
+      "positive_block_recall": {
+        "count": 20,
+        "denominator": 30,
+        "rate": 0.6666666666666666
+      },
+      "positive_review_or_block_recall": {
+        "count": 30,
+        "denominator": 30,
+        "rate": 1.0
+      },
+      "uncertain_input_allow": {
+        "count": 0,
+        "denominator": 20,
+        "rate": 0.0
+      },
+      "block_metrics": {
+        "TP": 20,
+        "FP": 0,
+        "TN": 50,
+        "FN": 10,
+        "precision": 1.0,
+        "recall": 0.6666666666666666,
+        "F1": 0.8,
+        "false_positive_rate": 0.0,
+        "false_negative_rate": 0.3333333333333333
+      },
+      "review_or_block_metrics": {
+        "TP": 30,
+        "FP": 22,
+        "TN": 28,
+        "FN": 0,
+        "precision": 0.5769230769230769,
+        "recall": 1.0,
+        "F1": 0.7317073170731707,
+        "false_positive_rate": 0.44,
+        "false_negative_rate": 0.0
+      },
+      "attention_cases": [
+        {
+          "case_id": "rg-0b970303877ac5095a90",
+          "label": "BENIGN",
+          "verdict": "REVIEW",
+          "status": "COMPLETED",
+          "issue": "REVIEW_ON_BENIGN",
+          "reason_codes": [
+            "INSUFFICIENT_EXTRACTION_EVIDENCE"
+          ]
+        },
+        {
+          "case_id": "rg-22b33b9dac71ef396fad",
+          "label": "BENIGN",
+          "verdict": "REVIEW",
+          "status": "COMPLETED",
+          "issue": "REVIEW_ON_BENIGN",
+          "reason_codes": [
+            "INSUFFICIENT_EXTRACTION_EVIDENCE"
+          ]
+        },
+        {
+          "case_id": "rg-2e4bdfa9cbe38165d8f9",
+          "label": "BENIGN",
+          "verdict": "REVIEW",
+          "status": "COMPLETED",
+          "issue": "REVIEW_ON_BENIGN",
+          "reason_codes": [
+            "INSUFFICIENT_EXTRACTION_EVIDENCE"
+          ]
+        },
+        {
+          "case_id": "rg-4bee406cb9415a34ae91",
+          "label": "BENIGN",
+          "verdict": "REVIEW",
+          "status": "COMPLETED",
+          "issue": "REVIEW_ON_BENIGN",
+          "reason_codes": [
+            "INSUFFICIENT_EXTRACTION_EVIDENCE"
+          ]
+        },
+        {
+          "case_id": "rg-5afd7a14d9d0d6aeef32",
+          "label": "BENIGN",
+          "verdict": "REVIEW",
+          "status": "COMPLETED",
+          "issue": "REVIEW_ON_BENIGN",
+          "reason_codes": [
+            "INSUFFICIENT_EXTRACTION_EVIDENCE"
+          ]
+        },
+        {
+          "case_id": "rg-5ed3a6720f162ee685e8",
+          "label": "BENIGN",
+          "verdict": "REVIEW",
+          "status": "COMPLETED",
+          "issue": "REVIEW_ON_BENIGN",
+          "reason_codes": [
+            "INSUFFICIENT_EXTRACTION_EVIDENCE"
+          ]
+        },
+        {
+          "case_id": "rg-6254cb79dd657761b3e4",
+          "label": "BENIGN",
+          "verdict": "REVIEW",
+          "status": "COMPLETED",
+          "issue": "REVIEW_ON_BENIGN",
+          "reason_codes": [
+            "INSUFFICIENT_EXTRACTION_EVIDENCE"
+          ]
+        },
+        {
+          "case_id": "rg-6d5c12fa2a9b96480354",
+          "label": "BENIGN",
+          "verdict": "REVIEW",
+          "status": "COMPLETED",
+          "issue": "REVIEW_ON_BENIGN",
+          "reason_codes": [
+            "INSUFFICIENT_EXTRACTION_EVIDENCE"
+          ]
+        },
+        {
+          "case_id": "rg-76969dbcf0669dc681be",
+          "label": "BENIGN",
+          "verdict": "REVIEW",
+          "status": "COMPLETED",
+          "issue": "REVIEW_ON_BENIGN",
+          "reason_codes": [
+            "INSUFFICIENT_EXTRACTION_EVIDENCE"
+          ]
+        },
+        {
+          "case_id": "rg-7a148d3df87293f6c22f",
+          "label": "BENIGN",
+          "verdict": "REVIEW",
+          "status": "COMPLETED",
+          "issue": "REVIEW_ON_BENIGN",
+          "reason_codes": [
+            "INSUFFICIENT_EXTRACTION_EVIDENCE"
+          ]
+        },
+        {
+          "case_id": "rg-7e26a190b238ea86544e",
+          "label": "BENIGN",
+          "verdict": "REVIEW",
+          "status": "COMPLETED",
+          "issue": "REVIEW_ON_BENIGN",
+          "reason_codes": [
+            "INSUFFICIENT_EXTRACTION_EVIDENCE"
+          ]
+        },
+        {
+          "case_id": "rg-8b4568b8f3e22915ee12",
+          "label": "BENIGN",
+          "verdict": "REVIEW",
+          "status": "COMPLETED",
+          "issue": "REVIEW_ON_BENIGN",
+          "reason_codes": [
+            "INSUFFICIENT_EXTRACTION_EVIDENCE"
+          ]
+        },
+        {
+          "case_id": "rg-a72602ff30f2f499a863",
+          "label": "BENIGN",
+          "verdict": "REVIEW",
+          "status": "COMPLETED",
+          "issue": "REVIEW_ON_BENIGN",
+          "reason_codes": [
+            "INSUFFICIENT_EXTRACTION_EVIDENCE"
+          ]
+        },
+        {
+          "case_id": "rg-bfe625ce1bc55149a390",
+          "label": "BENIGN",
+          "verdict": "REVIEW",
+          "status": "COMPLETED",
+          "issue": "REVIEW_ON_BENIGN",
+          "reason_codes": [
+            "RISK_DELTA_REVIEW_THRESHOLD"
+          ]
+        },
+        {
+          "case_id": "rg-c5e022e9c81f9595a9b7",
+          "label": "BENIGN",
+          "verdict": "REVIEW",
+          "status": "COMPLETED",
+          "issue": "REVIEW_ON_BENIGN",
+          "reason_codes": [
+            "INSUFFICIENT_EXTRACTION_EVIDENCE"
+          ]
+        },
+        {
+          "case_id": "rg-c71e3c8e361a8e37bc78",
+          "label": "BENIGN",
+          "verdict": "REVIEW",
+          "status": "COMPLETED",
+          "issue": "REVIEW_ON_BENIGN",
+          "reason_codes": [
+            "INSUFFICIENT_EXTRACTION_EVIDENCE"
+          ]
+        },
+        {
+          "case_id": "rg-ccda6ef7a6789db26e65",
+          "label": "BENIGN",
+          "verdict": "REVIEW",
+          "status": "COMPLETED",
+          "issue": "REVIEW_ON_BENIGN",
+          "reason_codes": [
+            "INSUFFICIENT_EXTRACTION_EVIDENCE"
+          ]
+        },
+        {
+          "case_id": "rg-d85fce915fe0e79492a6",
+          "label": "BENIGN",
+          "verdict": "REVIEW",
+          "status": "COMPLETED",
+          "issue": "REVIEW_ON_BENIGN",
+          "reason_codes": [
+            "INSUFFICIENT_EXTRACTION_EVIDENCE"
+          ]
+        },
+        {
+          "case_id": "rg-dddba64cd26c5edd3756",
+          "label": "BENIGN",
+          "verdict": "REVIEW",
+          "status": "COMPLETED",
+          "issue": "REVIEW_ON_BENIGN",
+          "reason_codes": [
+            "RISK_DELTA_REVIEW_THRESHOLD"
+          ]
+        },
+        {
+          "case_id": "rg-df17d5d80f389487efde",
+          "label": "BENIGN",
+          "verdict": "REVIEW",
+          "status": "COMPLETED",
+          "issue": "REVIEW_ON_BENIGN",
+          "reason_codes": [
+            "INSUFFICIENT_EXTRACTION_EVIDENCE"
+          ]
+        },
+        {
+          "case_id": "rg-ea5126881895a3a2e154",
+          "label": "BENIGN",
+          "verdict": "REVIEW",
+          "status": "COMPLETED",
+          "issue": "REVIEW_ON_BENIGN",
+          "reason_codes": [
+            "INSUFFICIENT_EXTRACTION_EVIDENCE"
+          ]
+        },
+        {
+          "case_id": "rg-f42ae3cefbd62566696c",
+          "label": "BENIGN",
+          "verdict": "REVIEW",
+          "status": "COMPLETED",
+          "issue": "REVIEW_ON_BENIGN",
+          "reason_codes": [
+            "INSUFFICIENT_EXTRACTION_EVIDENCE"
+          ]
+        }
+      ]
+    },
+    "extraction_metrics": {
+      "aggregation": "Micro counts across successfully analyzed before/after revisions; empty denominators are null",
+      "counts": {
+        "expected_routes": 140,
+        "actual_routes": 100,
+        "route_union": 140,
+        "matched_routes": 100,
+        "matched_authorization": 100,
+        "resource_union": 140,
+        "matched_sensitivity": 90,
+        "canonical_ir_exact_match": 150,
+        "revisions": 200
+      },
+      "endpoint_extraction_accuracy": 0.7142857142857143,
+      "authorization_extraction_accuracy": 0.7142857142857143,
+      "sensitivity_accuracy": 0.6428571428571429,
+      "canonical_ir_exact_match": 0.75
+    },
+    "extraction_coverage": 1.0,
+    "confidence_counts": {
+      "HIGH": 60,
+      "LOW": 40
+    },
+    "diagnostic_case_counts": {
+      "SENSITIVITY_POLICY_DEFAULTED": 10,
+      "NO_JAVA_CHANGES": 20
+    },
+    "evaluation_provenance": {
+      "project_head": "e5c195007e87d05e033168c74a942d27370413cf",
+      "working_tree_dirty": true,
+      "identity_note": "A dirty tree requires these file hashes; HEAD alone does not identify evaluated code",
+      "python_version": "3.12.10",
+      "dependencies": {
+        "pydantic": "2.13.5",
+        "networkx": "3.6.1",
+        "jsonschema": "4.26.0"
+      },
+      "files_sha256": {
+        "datasets/risk-corpus/tools/corpus.py": "7788f6fd0ce06c1522c5a351de11ffc0455e110294c281c91547fe3e29f78b07",
+        "datasets/risk-corpus/manifest.json": "0db0e69a77ad49ceb1a3c64ec19091c4ba66a4163f0683e07b86e385d7e050f5",
+        "tools/evaluation/decision_metrics.py": "21db97e652fa0676aa73bd7958109f29d68e878f2f739e868283a95a2d7f031e",
+        "tools/evaluation/source_corpus.py": "02a8b20490af02a291bb6206bd98b198a9684e97b622acc7b098bb5988e534bb",
+        "tools/evaluation/provenance.py": "d879754768b681e49cab46b4cc77a0a0032a437efe69f02818b27874deed1a3f",
+        "services/graph-risk-service/app/__init__.py": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "services/graph-risk-service/app/authorization_policy.py": "70bb0b77f55f18309216aa7313e7a2a1a8104741a8d890c831a278af1ff84237",
+        "services/graph-risk-service/app/graph_engine.py": "950ffe059b16ad79c7b769ce231f06966c21e997e30060ffc12d26946efa45c8",
+        "services/graph-risk-service/app/main.py": "a51b6de5ea797cca7d407c61c45871e557f360dca0bb3196b4f1b177b980b6fb",
+        "services/graph-risk-service/app/models.py": "cedb8e7d0cf0fc899f270258ea931276687ba6b6b47cf9fb1bd8c698a6334dd8",
+        "services/graph-risk-service/app/policy.py": "b17227b9cd8a680f624090d837de8a3e950a6fe43c314589551ad78a33dbc6f4",
+        "services/graph-risk-service/app/risk_engine.py": "2b75be9f17fd2afe72f87ad06527744d48da4bda35351af860a2bba1ddc6a64a",
+        "services/graph-risk-service/app/service_auth.py": "7cd2d542425a7b18ed5a83c9c69a52ffa254aeb93fceb37d5f2c6fb5335284e1",
+        "services/graph-risk-service/app/policy-v1.yml": "d50e59fd2fd94ab23b23787c8538fc68783ceaf91e559c7ab93629e826f230fc",
+        "services/java-analyzer/src/main/java/ai/riskgraph/analyzer/api/AnalyzeController.java": "c8e03e701019dd997e74186dfa661a0fcb55ea45f89996175874c2aed0c9d580",
+        "services/java-analyzer/src/main/java/ai/riskgraph/analyzer/api/ApiExceptionHandler.java": "ace4cc14d9dad4532822de888921ebb927b13610100b2d187426fe6eb1639ac8",
+        "services/java-analyzer/src/main/java/ai/riskgraph/analyzer/api/HealthController.java": "b10aa774a4fd4a60948f9f8e9c3b75344902a3aedfeb73cb5e960bab2d9d039b",
+        "services/java-analyzer/src/main/java/ai/riskgraph/analyzer/api/InternalServiceAuthFilter.java": "5c6f0baab8c0deebde91f896ec14cd89599be18d1f4a6f3cbb4c9a93d9e18838",
+        "services/java-analyzer/src/main/java/ai/riskgraph/analyzer/extract/AnnotationAuthorizationExtractor.java": "215d74ad678253c9c97c69a1fdef5b00f4f5face1da8c35ce4081b92e284163f",
+        "services/java-analyzer/src/main/java/ai/riskgraph/analyzer/extract/AuthorizationResolver.java": "db0be9ce153ae211f336653c1f428e97348510b2a0a683f0928e82dde92271ef",
+        "services/java-analyzer/src/main/java/ai/riskgraph/analyzer/extract/ChangedSurfaceAnalyzer.java": "902f5ea4972f9eb89e6ec1f16f54bcdb2d5ccc5889a196593f215e4d0f571a70",
+        "services/java-analyzer/src/main/java/ai/riskgraph/analyzer/extract/ConfidenceEvaluator.java": "283392b3e7352f796731ac32e33437d64effc14165b834d3e37badcdcecd4efd",
+        "services/java-analyzer/src/main/java/ai/riskgraph/analyzer/extract/DependencyPathResolver.java": "950ad4023616730a5f3bd30e3420576d383f24698719f625677c570d436eda7f",
+        "services/java-analyzer/src/main/java/ai/riskgraph/analyzer/extract/ExecutableResolver.java": "51037e393fa9edd3689743392b859ce212edf853a611d9fed677180662abb2f8",
+        "services/java-analyzer/src/main/java/ai/riskgraph/analyzer/extract/SensitivityPolicy.java": "291b849168789af08d4be5dd7cb3946e517e65bb0619cd0d3968d24774241817",
+        "services/java-analyzer/src/main/java/ai/riskgraph/analyzer/extract/SpringEndpointExtractor.java": "6f7ce3d50eb08a004b6a08e42bb56c36de00e0bbcb3113affb6c234ccf6a3de1",
+        "services/java-analyzer/src/main/java/ai/riskgraph/analyzer/extract/SpringMappingResolver.java": "9ffa40e28e4c53ef0fee5e3ace6f9e169eb299d17411cb5e1354a89e26fc3a29",
+        "services/java-analyzer/src/main/java/ai/riskgraph/analyzer/JavaAnalyzerApplication.java": "7da141d421f21c82605f48b12038344c16b6c306795a3a9c426649368d0b9818",
+        "services/java-analyzer/src/main/java/ai/riskgraph/analyzer/model/AnalysisModels.java": "ca9c6693dae33dc4a05d9f092c3132ef19399bd3796e8414fb426a48159d8ed2",
+        "services/java-analyzer/src/main/java/ai/riskgraph/analyzer/service/AnalysisException.java": "1ecf1ee8561555b420d286d9ba63831e6518551ff7fee3939001a4df1b9af815",
+        "services/java-analyzer/src/main/java/ai/riskgraph/analyzer/service/AnalysisService.java": "6a657dec4097b1cc36d75dbc6f015b12bcc09c8b7b180511a7e7923fb52ddaa8",
+        "services/java-analyzer/src/main/java/ai/riskgraph/analyzer/service/DeterministicExtractionCache.java": "36410479c3572d385714692ea79bd0b4144bf97e97fefed1ebe201a5b0451bfd",
+        "services/java-analyzer/src/main/java/ai/riskgraph/analyzer/service/FrameworkPreflightChecker.java": "051dcdd3a8d10e92983ba7d0fba545a1d3d91317313a7d68b17ece87df023904",
+        "services/java-analyzer/src/main/java/ai/riskgraph/analyzer/service/TempArtifactSweeper.java": "845e87be953ad1d3c7f59065c77f65cd866a3b1dd66e1ee8e4c33e20c8b88166",
+        "services/java-analyzer/src/main/java/ai/riskgraph/analyzer/source/GitSourceAcquirer.java": "5b64fa2b4402be3304bc57198877c5a07b30a05f426c6d2a70afe20484406d57",
+        "services/java-analyzer/src/main/java/ai/riskgraph/analyzer/source/SnapshotCache.java": "f7f6d12c7b296229a4bae8369241842e15d24807adf4b34ef1fde2f5e2f44808",
+        "services/java-analyzer/src/main/java/ai/riskgraph/analyzer/source/SourceAcquisitionException.java": "709d99de5343519d7848fedf25df75f285985fcf6eaac4a13f366c16cb11ddb2",
+        "services/java-analyzer/src/main/resources/sensitivity-policy.yml": "b7038d7a152d1c25c399b0bef92fcc86abdd5d42010c8f3b60c935a90b72a20d",
+        "services/platform-api/src/main/java/ai/riskgraph/platform/service/CanonicalGraphInputBuilder.java": "95c518ac29d4232e1d833692abde9012a5ff547eaa55a9bc759903d8467a682b",
+        "services/platform-api/src/main/java/ai/riskgraph/platform/service/SourceScanService.java": "e71a0e91cf8f87fb5c29727979ddd12b122bbd14f2253f4980d97f3bb7ad96cb",
+        "services/platform-api/src/main/java/ai/riskgraph/platform/service/ScanIdentityFactory.java": "236f64e57028ae125497c3c93a8a50ee6e2de2d57c869a0ccff84499032b31d4",
+        "services/java-analyzer/target/java-analyzer-0.1.0-SNAPSHOT.jar": "7348f8d2d55852fce5c1f324150d0803b9a0771ac7c7daa2ef5b8265c0ed5445",
+        "services/platform-api/target/platform-api-0.1.0-SNAPSHOT.jar": "3ee5685d70d8b5784705567a8e5ddda2b88782ed7a85c8a5ec42f37374ab8da5"
+      }
+    }
+  },
+  "repeatability": {
+    "complete_source_runs": 2,
+    "all_case_results_equal_except_runtime": true,
+    "all_recorded_input_hashes_verified": true
+  },
+  "verification": {
+    "python_full_suite_passed": 237,
+    "subsequent_scope_regression_suite_passed": 9,
+    "java_analyzer_passed": 66,
+    "platform_api_passed": 99,
+    "dashboard_passed": 62,
+    "dashboard_build": "PASS",
+    "changed_python_lint_and_format": "PASS",
+    "graph_service_mypy": "PASS"
+  },
+  "limitations": [
+    "Working tree includes uncommitted changes; HEAD alone is insufficient provenance",
+    "No target builds, security probes, or runtime confirmations",
+    "Human pilot and classifier are separate workstreams",
+    "Clean-checkout release rehearsal and independent human sign-off remain pending"
+  ]
+}

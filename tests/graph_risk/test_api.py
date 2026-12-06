@@ -36,6 +36,7 @@ def test_analysis_endpoint_returns_contract_shaped_demo(
     assert body["verdict"] == "BLOCK"
     assert body["risk_result"]["risk_before"] == 22
     assert body["risk_result"]["risk_after"] == 91
+    assert body["risk_result"]["scoring_version"] == "1.1.0"
     assert len(body["graph_delta"]["new_paths"]) == 1
 
 
@@ -43,6 +44,16 @@ def test_internal_routes_reject_missing_service_credentials(
     authorization_removal_payload: dict,
 ) -> None:
     assert post("/analysis", authorization_removal_payload, authenticated=False).status_code == 401
+
+
+def test_historical_risk_results_do_not_acquire_a_current_scoring_revision(
+    authorization_removal_payload: dict,
+) -> None:
+    from app.models import RiskResult
+
+    historical = post("/analysis", authorization_removal_payload).json()["risk_result"]
+    historical.pop("scoring_version")
+    assert RiskResult.model_validate(historical).scoring_version is None
 
 
 def test_internal_routes_reject_another_services_credential(

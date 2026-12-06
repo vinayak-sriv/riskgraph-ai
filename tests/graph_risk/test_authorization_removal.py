@@ -270,10 +270,9 @@ def test_new_resource_compares_the_same_route_resource_scope() -> None:
     risk = score_risk(request.before, request.after, delta)
 
     assert [path.target for path in delta.new_paths] == ["resource:Customer"]
-    # risk_before is repository-wide: the pre-existing public CRITICAL endpoint
-    # already scored 61, so adding a route cannot report a "before" of 0.
-    assert (risk.risk_before, risk.risk_after, risk.risk_delta) == (65, 57, -8)
-    assert (risk.category_before, risk.category_after) == ("HIGH", "MEDIUM")
+    # The existing CRITICAL exposure persists in both surface summaries.
+    assert (risk.risk_before, risk.risk_after, risk.risk_delta) == (65, 65, 0)
+    assert (risk.category_before, risk.category_after) == ("HIGH", "HIGH")
     assert decide(risk, delta) == "REVIEW"
-    # the winning route's own before-state stays available per finding
-    assert risk.finding_results[0].risk_before == 0
+    finding = risk.finding_results[0]
+    assert (finding.risk_before, finding.risk_after, finding.risk_delta) == (0, 57, 57)

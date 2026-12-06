@@ -3,12 +3,20 @@
 import json
 import os
 import shutil
+import socket
 import subprocess
 import sys
 import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+def available_local_port() -> int:
+    """Return a currently unused loopback port for the Playwright web server."""
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as listener:
+        listener.bind(("127.0.0.1", 0))
+        return listener.getsockname()[1]
 
 
 def main():
@@ -29,6 +37,8 @@ def main():
                 f"--basetemp=tmp/pytest-temp-{run_id}",
                 "--cov=services/graph-risk-service/app",
                 "--cov=services/ai-validation-service/app",
+                "--cov=services/python-analyzer/app",
+                "--cov-branch",
                 "--cov-report=json:tmp/python-coverage.json",
                 "--cov-report=term",
                 "--cov-fail-under=93",
@@ -47,6 +57,7 @@ def main():
                 "check",
                 "services/graph-risk-service",
                 "services/ai-validation-service",
+                "services/python-analyzer",
                 "tests",
                 "tools",
                 "datasets/risk-corpus/tools",
@@ -124,6 +135,7 @@ def main():
     )
     environment.setdefault("RISKGRAPH_GRAPH_SERVICE_TOKEN", "release-graph-check-only-not-a-secret")
     environment.setdefault("RISKGRAPH_AI_SERVICE_TOKEN", "release-ai-check-only-not-a-secret")
+    environment.setdefault("RISKGRAPH_DASHBOARD_PORT", str(available_local_port()))
     for name, command, cwd in commands:
         command[0] = shutil.which(command[0]) or command[0]
         print(f"Running {name}", flush=True)

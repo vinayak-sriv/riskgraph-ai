@@ -79,7 +79,10 @@ services:
     pids_limit: 192
 
   auth-bootstrap:
-    image: docker:29.8.0-cli@sha256:eccaacfeed644c7de222ff047483568cb988dde95476fbaaf10ea2d04921bb66
+    image: riskgraph-docker-cli:local
+    build:
+      context: ..
+      dockerfile: infrastructure/docker/Dockerfile.cli
     profiles: ["app", "future-services"]
     user: "0:0"
     entrypoint: ["sh", "-ec"]

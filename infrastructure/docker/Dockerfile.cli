@@ -1,0 +1,8 @@
+FROM docker:29.8.1-cli@sha256:018edbc908e08fcc9dbf029c812c34251e9b4719e6f71ca0e5eae2a987d014ca
+RUN apk add --no-cache --upgrade \
+    "brotli-libs>=1.2.1-r0" \
+    "openssh-client-common>=10.3_p1-r2" \
+    "openssh-client-default>=10.3_p1-r2" \
+    "openssh-keygen>=10.3_p1-r2"
+# Runtime bootstrap jobs opt into root explicitly through Compose.
+USER 10001:10001
