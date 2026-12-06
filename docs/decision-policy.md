@@ -1,7 +1,9 @@
 # Deterministic decision policy v1
 
-Preliminary BLOCK: new anonymous sensitive path AND risk_after >=61.
-REVIEW: risk_after >=41, risk_delta >=21, or incomplete/LOW/MEDIUM extraction evidence.
+Preliminary BLOCK: a new anonymous sensitive path whose finding risk_after is >=61.
+With new paths, REVIEW thresholds (risk_after >=41 or risk_delta >=21) also use the
+affected finding scores. Without new paths, they use the surface summary scores.
+Incomplete/LOW/MEDIUM extraction evidence requires at least REVIEW in either case.
 ALLOW: no applicable review/block condition. Failed requests return a structured
 FAILED response with REVIEW, never ALLOW.
 
@@ -26,9 +28,14 @@ golden fixture deliberately labels CRITICAL (22→91); default analyzer policy l
 Customer HIGH (18→87). The runnable Payment fixture is CRITICAL and yields 22→91
 without changing policy weights or falsifying Customer classification.
 
-When one change creates multiple newly reachable route/resource states, the reported
-component vector is selected by an explicit deterministic rank: highest post-change
-risk, then largest risk delta, then stable route ID, then stable resource ID. Only
-primitive ranking fields participate; `RawScores` values are never implicitly
-ordered. All new paths remain in graph evidence regardless of which state supplies
-the single summary component vector.
+Scoring implementation `1.1.0` keeps policy `1.0.0` weights and thresholds unchanged.
+Summary before/after scores each select the highest coherent state from the supplied
+revision's IR surface, which can be a changed subset rather than the whole repository.
+Finding scores compare the same route/resource pair before and after. When new paths
+exist, BLOCK/REVIEW thresholds and their reason codes use these finding scores, so an
+unrelated existing exposure cannot turn a lower-risk new finding into BLOCK. The
+surface summary can remain unchanged while a new finding has a positive delta.
+
+`risk_result.scoring_version` records the implementation separately from the policy;
+platform scan identity includes it. Older evidence remains historical evidence and
+must not be overwritten or relabeled as output from the corrected implementation.

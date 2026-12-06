@@ -57,4 +57,21 @@ class ScanIdentityFactoryTest {
                    "repository_identity":"local:test","old_commit":"%s","new_commit":"%s"}}
                 """.formatted(config, "a".repeat(40), "b".repeat(40)));
     }
+
+    @Test
+    void scoringRevisionChangesIdentityIndependentlyOfWeightsAndInputs() throws Exception {
+        JsonNode input = mapper.readTree("{\"before\":[],\"after\":[]}");
+        JsonNode legacy = mapper.readTree("{\"risk_result\":{\"policy_version\":\"1.0.0\"}}");
+        JsonNode corrected = mapper.readTree("""
+                {"risk_result":{"policy_version":"1.0.0","scoring_version":"1.1.0"}}
+                """);
+        JsonNode next = mapper.readTree("""
+                {"risk_result":{"policy_version":"1.0.0","scoring_version":"1.1.1"}}
+                """);
+        String baseline = ScanIdentityFactory.create(mapper, envelope("config-a"), input, legacy);
+        String updated = ScanIdentityFactory.create(mapper, envelope("config-a"), input, corrected);
+        assertThat(updated).isNotEqualTo(baseline);
+        assertThat(ScanIdentityFactory.create(mapper, envelope("config-a"), input, next))
+                .isNotEqualTo(updated);
+    }
 }

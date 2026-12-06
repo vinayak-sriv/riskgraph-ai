@@ -27,6 +27,7 @@ Relationship = Literal[
 ]
 Category = Literal["LOW", "MODERATE", "MEDIUM", "HIGH", "CRITICAL"]
 Verdict = Literal["ALLOW", "REVIEW", "BLOCK"]
+SCORING_IMPLEMENTATION_VERSION = "1.1.0"
 
 
 class ContractModel(BaseModel):
@@ -167,6 +168,7 @@ class RiskResult(ContractModel):
     evidence: list[str]
     components_before: RiskComponents | None = None
     policy_version: str = "1.0.0"
+    scoring_version: str | None = None
     policy: RiskPolicyMetadata
     finding_results: list[FindingRiskResult] = Field(default_factory=list)
 

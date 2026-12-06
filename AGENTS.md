@@ -129,6 +129,12 @@ LLM output):**
 and authoritative policy metadata (weights, thresholds, and category bands). These are
 additive platform-result fields and do not change the Stage 3 endpoint IR above.
 
+Scoring implementation revision `1.1.0` adds `risk_result.scoring_version` separately
+from the fixed policy version. Summary before/after scores both cover the supplied
+IR surface (not necessarily the entire repository); newly affected route/resource
+scores drive finding decisions. Platform scan identity includes the scoring revision.
+The policy weights, thresholds, and Stage 3 endpoint IR remain unchanged.
+
 ---
 
 ## 5. Risk scoring formula (transparent, not arbitrary — do not let the LLM assign this)

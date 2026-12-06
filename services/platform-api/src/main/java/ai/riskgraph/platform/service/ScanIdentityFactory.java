@@ -17,7 +17,7 @@ public final class ScanIdentityFactory {
     public static String create(ObjectMapper mapper, JsonNode envelope,
             JsonNode graphInput, JsonNode graphResult) {
         ObjectNode identity = mapper.createObjectNode();
-        identity.put("identity_version", "1");
+        identity.put("identity_version", "2");
         identity.put("repository_identity",
                 envelope.at("/provenance/repository_identity").asString());
         identity.put("old_commit", envelope.at("/provenance/old_commit").asString());
@@ -30,6 +30,8 @@ public final class ScanIdentityFactory {
                 envelope.path("analyzer_config_hash").asString());
         identity.put("risk_policy_version",
                 graphResult.at("/risk_result/policy_version").asString());
+        identity.put("scoring_implementation_version",
+                graphResult.at("/risk_result/scoring_version").asString("legacy"));
         identity.set("canonical_graph_input", canonicalize(mapper, graphInput));
         try {
             byte[] serialized = mapper.writeValueAsBytes(identity);

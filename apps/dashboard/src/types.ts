@@ -158,6 +158,7 @@ export type AnalysisResult = {
     policy_version?: string;
     policy?: RiskPolicyMetadata;
     finding_results?: FindingRiskResult[];
+    scoring_version?: string | null;
     evidence: string[];
   };
 };

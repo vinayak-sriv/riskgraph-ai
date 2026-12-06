@@ -3,6 +3,7 @@ import { api, platformUrl } from "./api";
 import fixtures from "./fixtures.json";
 import type { AnalysisResult } from "./types";
 import type { Account, GitHubConnectionState } from "./components/AccountPanel";
+import { pollScanJob } from "./scan-job";
 
 export type SourceInput = {
   repository_path: string;
@@ -32,22 +33,6 @@ export type SavedScanHistoryItem = {
   verdict: string | null;
   updated_at: string;
 };
-
-function abortableDelay(milliseconds: number, signal: AbortSignal) {
-  return new Promise<void>((resolve, reject) => {
-    const timeout = window.setTimeout(() => {
-      signal.removeEventListener("abort", aborted);
-      resolve();
-    }, milliseconds);
-    const aborted = () => {
-      window.clearTimeout(timeout);
-      reject(
-        signal.reason ?? new DOMException("Request aborted", "AbortError"),
-      );
-    };
-    signal.addEventListener("abort", aborted, { once: true });
-  });
-}
 
 /** Owns requests; presentation components only consume the platform's evidence. */
 export function useAnalysis() {
@@ -287,18 +272,11 @@ export function useAnalysis() {
       let result = submission;
       if (submission.job_id) {
         activeJob.current = submission.job_id;
-        let delay = 250;
-        let job = submission;
-        while (job.status === "QUEUED" || job.status === "RUNNING") {
-          await abortableDelay(delay, request.signal);
-          delay = Math.min(2000, delay * 2);
-          const statusResponse = await api(`/scan-jobs/${submission.job_id}`, {
-            signal: request.signal,
-          });
-          job = await statusResponse.json();
-          if (!statusResponse.ok)
-            throw new Error(job.code ?? `HTTP ${statusResponse.status}`);
-        }
+        const job = await pollScanJob(
+          submission.job_id,
+          submission,
+          request.signal,
+        );
         if (job.status !== "COMPLETED") {
           // job.status can be absent (older platform builds, a proxy rewriting
           // the body); without the guard this threw a TypeError that masked
@@ -345,7 +323,10 @@ export function useAnalysis() {
       }
       return false;
     } finally {
-      if (request.id === requestId.current) setLoading(false);
+      if (request.id === requestId.current) {
+        activeJob.current = null;
+        setLoading(false);
+      }
     }
   };
   const runValidation = async () => {

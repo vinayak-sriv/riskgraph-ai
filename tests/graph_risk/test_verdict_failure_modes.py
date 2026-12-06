@@ -2,6 +2,7 @@
 
 import pytest
 from app.graph_engine import compare_graphs
+from app.main import analyze
 from app.models import AnalysisRequest
 from app.risk_engine import BANDS, category_for, decide, score_risk
 
@@ -101,3 +102,41 @@ def test_category_for_matches_the_published_bands() -> None:
     for band in BANDS:
         assert category_for(band.minimum) == band.category
         assert category_for(band.maximum) == band.category
+
+
+@pytest.mark.parametrize(
+    "method,sensitivity,expected_score",
+    [("GET", "MEDIUM", 57), ("POST", "MEDIUM", 52), ("POST", "CRITICAL", 60)],
+)
+def test_existing_exposure_cannot_block_a_lower_risk_new_finding(
+    method, sensitivity, expected_score
+):
+    existing = _endpoint(
+        endpoint="/existing",
+        authentication=False,
+        required_role=None,
+        resource="Payment",
+        sensitivity="CRITICAL",
+    )
+    added = _endpoint(
+        endpoint="/new",
+        method=method,
+        authentication=False,
+        required_role=None,
+        resource="Customer",
+        sensitivity=sensitivity,
+    )
+    isolated = analyze(AnalysisRequest(before=[], after=[added]))
+    for after in ([existing, added], [added, existing]):
+        combined = analyze(AnalysisRequest(before=[existing], after=after))
+        summary = combined.risk_result
+        assert (summary.risk_before, summary.risk_after, summary.risk_delta) == (65, 65, 0)
+        finding = summary.finding_results[0]
+        assert (finding.risk_before, finding.risk_after, finding.risk_delta) == (
+            0,
+            expected_score,
+            expected_score,
+        )
+        assert combined.verdict == isolated.verdict == "REVIEW"
+        assert "RISK_DELTA_REVIEW_THRESHOLD" in combined.reason_codes
+        assert summary.scoring_version == "1.1.0"

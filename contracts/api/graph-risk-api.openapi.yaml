@@ -591,6 +591,11 @@ components:
           type: string
           title: Policy Version
           default: 1.0.0
+        scoring_version:
+          anyOf:
+          - type: string
+          - type: 'null'
+          title: Scoring Version
         policy:
           $ref: '#/components/schemas/RiskPolicyMetadata'
         finding_results:

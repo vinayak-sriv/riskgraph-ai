@@ -2,6 +2,11 @@ package ai.riskgraph.platform.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.when;
 
 import org.junit.jupiter.api.Test;
 import tools.jackson.databind.json.JsonMapper;
@@ -10,6 +15,64 @@ import tools.jackson.databind.node.ObjectNode;
 
 class FindingEnrichmentServiceTest {
     private final JsonMapper mapper = JsonMapper.builder().build();
+
+    @Test
+    void retriesDegradedExplanationAndPreservesConfirmedValidation() {
+        var client = mock(ai.riskgraph.platform.client.AnalysisClient.class);
+        var contracts = mock(ContractValidator.class);
+        var service = new FindingEnrichmentService(client, contracts, mapper);
+        ObjectNode result = enrichmentResult();
+        ObjectNode previous = result.deepCopy();
+        ObjectNode oldFinding = (ObjectNode) previous.at("/findings/0");
+        oldFinding.putObject("ai").put("status", "DEGRADED")
+                .put("reason_code", "OLLAMA_UNAVAILABLE");
+        oldFinding.putObject("validation").put("status", "CONFIRMED")
+                .put("confirmed", true).put("cleanup_complete", true);
+        ObjectNode recovered = mapper.createObjectNode().put("status", "AVAILABLE")
+                .put("provider", "ollama").put("confirmed", false);
+        when(client.post(eq("http://ai:8083"), eq("/ai/analyze"), any()))
+                .thenReturn(recovered);
+
+        service.mergePreviousEnrichment(result, previous);
+        assertThat(result.at("/findings/0").has("ai")).isFalse();
+        service.enrich(result, "http://ai:8083", 4);
+        // SourceScanService merges the latest stored result again before saving.
+        service.mergePreviousEnrichment(result, previous);
+
+        verify(client).post(eq("http://ai:8083"), eq("/ai/analyze"), any());
+        assertThat(result.at("/findings/0/ai/status").asString()).isEqualTo("AVAILABLE");
+        assertThat(result.at("/ai/status").asString()).isEqualTo("AVAILABLE");
+        assertThat(result.path("status").asString()).isEqualTo("COMPLETE");
+        assertThat(result.at("/findings/0/validation"))
+                .isEqualTo(previous.at("/findings/0/validation"));
+    }
+
+    @Test
+    void reusesAvailableExplanationWithoutCallingProviderAgain() {
+        var client = mock(ai.riskgraph.platform.client.AnalysisClient.class);
+        var contracts = mock(ContractValidator.class);
+        var service = new FindingEnrichmentService(client, contracts, mapper);
+        ObjectNode result = enrichmentResult();
+        ObjectNode previous = result.deepCopy();
+        ((ObjectNode) previous.at("/findings/0")).putObject("ai")
+                .put("status", "AVAILABLE").put("provider", "ollama");
+
+        service.mergePreviousEnrichment(result, previous);
+        service.enrich(result, "http://ai:8083", 4);
+
+        verifyNoInteractions(client, contracts);
+        assertThat(result.at("/findings/0/ai")).isEqualTo(previous.at("/findings/0/ai"));
+        assertThat(result.at("/ai/status").asString()).isEqualTo("AVAILABLE");
+    }
+
+    private ObjectNode enrichmentResult() {
+        ObjectNode result = mapper.createObjectNode().put("status", "COMPLETE");
+        ObjectNode finding = result.putArray("findings").addObject()
+                .put("finding_id", "demo-finding").put("method", "GET")
+                .put("path", "/admin/export");
+        finding.putArray("evidence").add("ADMIN authorization removed");
+        return result;
+    }
 
     @Test
     void indexesSecondaryResourcesWithoutDuplicatingAHandler() {

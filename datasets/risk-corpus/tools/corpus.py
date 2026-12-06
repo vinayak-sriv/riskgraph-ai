@@ -20,8 +20,12 @@ from pydantic import BaseModel, ConfigDict, Field
 
 CORPUS = Path(__file__).resolve().parents[1]
 ROOT = CORPUS.parents[1]
+sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "services/graph-risk-service"))
 from app.models import EndpointIr, Quality  # noqa: E402
+
+from tools.evaluation.decision_metrics import DecisionObservation, decision_metrics  # noqa: E402
+from tools.evaluation.provenance import evaluation_provenance  # noqa: E402
 
 WEIGHTS = [0.25, 0.20, 0.20, 0.15, 0.10, 0.10]
 COMPONENTS = [
@@ -506,17 +510,50 @@ def extraction_metrics(expected_rows, actual_rows):
     )
 
 
+def scenario_label(record):
+    """Use authored scenario meaning, independently of the policy oracle."""
+    if record["scenario"] == "ambiguous":
+        return "AMBIGUOUS"
+    if record["scenario"] == "malformed":
+        return "MALFORMED"
+    if record["safe_negative"]:
+        return "BENIGN"
+    if record["scenario"] in KINDS[:3]:
+        return "POSITIVE"
+    return "UNLABELED"
+
+
 def evaluate(records):
     from app.main import analyze
     from app.models import AnalysisRequest
 
     timings, gold, predictions, verdicts, paths, coverage = [], [], [], [], [], []
+    observations = []
     for record in records:
         expected = record["expected"]
         start = time.perf_counter()
-        result = analyze(
-            AnalysisRequest(
-                before=expected["before_ir"], after=expected["after_ir"], quality=record["quality"]
+        try:
+            result = analyze(
+                AnalysisRequest(
+                    before=expected["before_ir"],
+                    after=expected["after_ir"],
+                    quality=record["quality"],
+                )
+            )
+        except Exception as error:
+            # Preserve execution failures in the report; the CLI still exits nonzero.
+            observations.append(
+                DecisionObservation(
+                    record["id"], scenario_label(record), None, "FAILED", (type(error).__name__,)
+                )
+            )
+            continue
+        observations.append(
+            DecisionObservation(
+                record["id"],
+                scenario_label(record),
+                result.verdict,
+                reason_codes=tuple(result.reason_codes),
             )
         )
         timings.append((time.perf_counter() - start) * 1000)
@@ -535,6 +572,9 @@ def evaluate(records):
         ) == tuple(expected["risk"][k] for k in ("risk_before", "risk_after", "risk_delta"))
     return dict(
         **binary_metrics(gold, predictions),
+        graph_metrics_scope="Legacy top-level binary metrics measure graph paths, not decisions",
+        graph_evaluated_count=len(predictions),
+        decision_metrics=decision_metrics(observations),
         count=len(records),
         label_status="PROVISIONAL",
         scope="Synthetic canonical IR to graph/risk; not real-world vulnerability accuracy",
@@ -542,12 +582,12 @@ def evaluate(records):
         authorization_extraction_accuracy=None,
         sensitivity_accuracy=None,
         extraction_metrics_reason="Spoon not executed by this IR-only evaluator; supply actual source results to extraction_metrics",
-        graph_path_exact_match=statistics.mean(paths),
-        verdict_accuracy=statistics.mean(verdicts),
-        extraction_coverage=statistics.mean(coverage),
+        graph_path_exact_match=statistics.mean(paths) if paths else None,
+        verdict_accuracy=statistics.mean(verdicts) if verdicts else None,
+        extraction_coverage=statistics.mean(coverage) if coverage else None,
         coverage_source="supplied fixture quality, not measured extraction",
-        average_runtime_ms=statistics.mean(timings),
-        p95_runtime_ms=sorted(timings)[math.ceil(0.95 * len(timings)) - 1],
+        average_runtime_ms=statistics.mean(timings) if timings else None,
+        p95_runtime_ms=sorted(timings)[math.ceil(0.95 * len(timings)) - 1] if timings else None,
     )
 
 
@@ -555,23 +595,68 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("command", choices=["generate", "validate", "evaluate"])
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--split", choices=["all", "development", "calibration", "test"])
+    parser.add_argument(
+        "--extract", action="store_true", help="Run source fixtures through the local platform"
+    )
+    parser.add_argument(
+        "--fixture-root", type=Path, default=ROOT / "samples/generated/risk-corpus-v1"
+    )
+    parser.add_argument(
+        "--compose", action="store_true", help="Use the Compose repository mount path"
+    )
     args = parser.parse_args()
     if args.command == "generate":
         print(f"Generated {len(generate())} provisional records")
     else:
         records = validate()
+        provenance = (
+            evaluation_provenance(ROOT, source_mode=args.extract)
+            if args.command == "evaluate"
+            else None
+        )
+        evaluator = evaluate
+        if args.extract:
+            from tools.evaluation.source_corpus import evaluate_source
+
+            def evaluator(selected):
+                return evaluate_source(
+                    selected,
+                    corpus_root=CORPUS,
+                    fixture_root=args.fixture_root,
+                    label_for=scenario_label,
+                    compose=args.compose,
+                )
+
         report = (
             {
-                split: evaluate([r for r in records if r["split"] == split])
-                for split in ("development", "calibration", "test")
+                split: evaluator(
+                    records if split == "all" else [r for r in records if r["split"] == split]
+                )
+                for split in (
+                    [args.split] if args.split else ("development", "calibration", "test")
+                )
             }
             if args.command == "evaluate"
             else dict(validated=len(records))
         )
         text = json.dumps(report, indent=2) + "\n"
+        if args.command == "evaluate":
+            for result in report.values():
+                result["evaluation_provenance"] = provenance
+            text = json.dumps(report, indent=2) + "\n"
         if args.output:
+            args.output.parent.mkdir(parents=True, exist_ok=True)
             args.output.write_text(text, encoding="utf-8", newline="\n")
         print(text)
+        if args.command == "evaluate" and any(
+            result["decision_metrics"]["failure_count"]
+            or result["decision_metrics"]["unsupported_count"]
+            for result in report.values()
+        ):
+            raise SystemExit(
+                "Analysis execution failed or was unsupported; inspect decision_metrics.attention_cases"
+            )
 
 
 if __name__ == "__main__":
