@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Resource record",
+  "description": "Metadata of one persisted resource class. Never contains data values.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "repository", "repository_group", "commit", "source_path", "class_name", "package", "fields", "split"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^sr-[0-9a-f]{16}$"},
+    "repository": {"type": "string", "pattern": "^https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+\\.git$"},
+    "repository_group": {"type": "string", "minLength": 1},
+    "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "source_path": {"type": "string"},
+    "class_name": {"type": "string", "minLength": 1},
+    "package": {"type": "string"},
+    "annotations": {"type": "array", "items": {"type": "string"}},
+    "fields": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "type"],
+        "properties": {"name": {"type": "string"}, "type": {"type": "string"}}
+      }
+    },
+    "split": {"enum": ["development", "final"]}
+  }
+}
