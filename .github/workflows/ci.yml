@@ -122,6 +122,7 @@ jobs:
             } | sort -u
           )
           for image_id in $image_ids; do
+            image_id="sha256:${image_id#sha256:}"
             image_name=$(docker image inspect --format '{{if .RepoTags}}{{join .RepoTags ", "}}{{else}}{{.Id}}{{end}}' "$image_id")
             printf '::group::Trivy scan: %s\n' "$image_name"
             docker image save --output tmp/trivy-image.tar "$image_id"
